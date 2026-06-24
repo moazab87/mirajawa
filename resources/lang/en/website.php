@@ -97,4 +97,12 @@ return [
     'no_products_available' => 'No products available in this category.',
     'search' => 'Search',
     'all' => 'All',
+    'sliders' => 'Sliders',
+    'download' => 'Download',
+    'takara_project' => 'TAKARA Project',
+    'takara_project_description' => 'TAKARA Project highlights the collaboration opportunities between MIRAJAWA and its partners in resource circulation and sustainable value creation between Egypt and Japan.',
+    'download_takara_project_file' => 'Download TAKARA Project File',
+    'mirajawa_slider' => 'MIRAJAWA Slider',
+    'carousel_previous' => 'Previous slide',
+    'carousel_next' => 'Next slide',
 ];

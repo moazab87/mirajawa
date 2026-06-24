@@ -97,4 +97,12 @@ return [
     'no_products_available' => 'لا توجد منتجات في هذه الفئة.',
     'search' => 'بحث',
     'all' => 'الكل',
+    'sliders' => 'السلايدرز',
+    'download' => 'تحميل',
+    'takara_project' => 'مشروع TAKARA',
+    'takara_project_description' => 'يوضح مشروع TAKARA فرص التعاون بين MIRAJAWA وشركائها في مجال تدوير الموارد وخلق قيمة مستدامة بين مصر واليابان.',
+    'download_takara_project_file' => 'تحميل ملف مشروع TAKARA',
+    'mirajawa_slider' => 'سلايدر MIRAJAWA',
+    'carousel_previous' => 'الشريحة السابقة',
+    'carousel_next' => 'الشريحة التالية',
 ];

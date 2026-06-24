@@ -44,8 +44,9 @@ document.addEventListener('DOMContentLoaded', function () {
         if (e.key === 'Escape') closeMenu();
     });
 
-    const slides = document.querySelectorAll('.mj-hero__slide');
-    const dots = document.querySelectorAll('.mj-hero__dot');
+    const heroRoot = document.querySelector('.mj-hero');
+    const slides = heroRoot ? heroRoot.querySelectorAll('.mj-hero__slide') : [];
+    const dots = heroRoot ? heroRoot.querySelectorAll('.mj-hero__dot') : [];
     let current = 0;
     let heroTimer;
 

@@ -3,76 +3,84 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\Settings\UpdateRequest;
 use App\Models\Settings;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Response;
 
 class SettingsController extends Controller
 {
-    public function index()
-    {
-        return view('admin.settings.index',
-            [
-                'title'         => __('dashboard.settings.index'),
-                'active'        => 'settings',
-                'settings'      => Settings::get()->keyBy('key')->all(),
-            ]);
-    }
+  public function index()
+  {
+    return view('admin.settings.index',
+      [
+        'title' => __('dashboard.settings.index'),
+        'active' => 'settings',
+        'settings' => Settings::get()->keyBy('key')->all(),
+      ]);
+  }
 
-    public function update(Request $request)
-    {
-        $inputs = $request->except('_token');
-        $files  = $request->allFiles();
+  public function update(UpdateRequest $request)
+  {
+    $inputs = $request->except(array_merge(['_token'], UpdateRequest::imageKeys(), UpdateRequest::fileKeys()));
+    $imageKeys = UpdateRequest::imageKeys();
+    $fileKeys = UpdateRequest::fileKeys();
 
-        DB::beginTransaction();
+    DB::beginTransaction();
 
-        try {
-            foreach ($inputs as $key => $value) {
-                $setting = Settings::firstOrNew(['key' => $key]);
-                $setting->value = $value;
-                $setting->save();
-            }
+    try {
+      foreach ($inputs as $key => $value) {
+        $setting = Settings::firstOrNew(['key' => $key]);
+        $setting->value = $value;
+        $setting->save();
+      }
 
-            // Handle file uploads
-            foreach ($files as $key => $file) {
-                if ($request->hasFile($key)) {
-                    $setting = Settings::firstOrNew(['key' => $key]);
-
-                    if (!empty($setting->value)) {
-                        deleteImage(public_path("uploads/settings/{$setting->value}"));
-                    }
-
-                    $setting->value = uploadImage('settings', $request->file($key));
-                    $setting->save();
-                }
-            }
-
-            DB::commit();
-
-            session()->flash('success', __('dashboard.settings.updated_successfully'));
-        } catch (\Exception $e) {
-            dd($e->getMessage());
-            DB::rollBack();
-            session()->flash('error', __('dashboard.messages.error'));
+      foreach ($imageKeys as $key) {
+        if ($request->hasFile($key)) {
+          $this->storeUploadedFile($key, $request->file($key));
         }
+      }
 
-        return back();
-    }
-
-
-    public function deleteSettingPhoto($key)
-    {
-        $setting = Settings::where('key', $key)->first();
-
-        if ($setting != '') {
-            deleteImage(public_path("uploads/settings/$setting->value"));
-            $setting->value = '';
-            $setting->update();
+      foreach ($fileKeys as $key) {
+        if ($request->hasFile($key)) {
+          $this->storeUploadedFile($key, $request->file($key));
         }
+      }
 
-        session()->flash('success', trans('common.successMessageText'));
-        return back();
+      DB::commit();
+
+      session()->flash('success', __('dashboard.settings.updated_successfully'));
+    } catch (\Exception $e) {
+      DB::rollBack();
+      session()->flash('error', __('dashboard.messages.error'));
     }
 
+    return back();
+  }
+
+  public function deleteSettingPhoto($key)
+  {
+    $setting = Settings::where('key', $key)->first();
+
+    if ($setting != '') {
+      deleteImage(public_path("uploads/settings/$setting->value"));
+      $setting->value = '';
+      $setting->update();
+    }
+
+    session()->flash('success', trans('common.successMessageText'));
+
+    return back();
+  }
+
+  private function storeUploadedFile(string $key, $file): void
+  {
+    $setting = Settings::firstOrNew(['key' => $key]);
+
+    if (!empty($setting->value)) {
+      deleteImage(public_path("uploads/settings/{$setting->value}"));
+    }
+
+    $setting->value = uploadImage('settings', $file);
+    $setting->save();
+  }
 }

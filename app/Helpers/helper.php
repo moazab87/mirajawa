@@ -341,6 +341,30 @@ if (!function_exists('websiteBackgroundImage')) {
     }
 }
 
+if (!function_exists('settingBackgroundImageUrl')) {
+    function settingBackgroundImageUrl(string $key): ?string
+    {
+        $image = getSettingImageLink($key);
+
+        return $image ?: null;
+    }
+}
+
+if (!function_exists('settingFileUrl')) {
+    function settingFileUrl(string $key): ?string
+    {
+        $filename = getSettingValue($key);
+
+        if (empty($filename)) {
+            return null;
+        }
+
+        $path = 'uploads/settings/' . $filename;
+
+        return file_exists(public_path($path)) ? asset($path) : null;
+    }
+}
+
 if (!function_exists('isCurrentRoute')) {
     function isCurrentRoute(string $pattern): bool
     {

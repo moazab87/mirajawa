@@ -77,4 +77,10 @@ return [
     'message'          => 'メッセージ',
     'postal_code'      => '郵便番号',
     'media'            => 'メディア',
+    'home_welcome_background_image' => 'ウェルカムセクション背景画像',
+    'home_sliders_background_image' => 'スライダーセクション背景画像',
+    'home_about_background_image' => 'Aboutセクション背景画像',
+    'home_takara_background_image' => 'TAKARAプロジェクトセクション背景画像',
+    'about_page_background_image' => 'Aboutページ背景画像',
+    'takara_project_file' => 'TAKARAプロジェクト資料',
 ];
