@@ -14,6 +14,7 @@ use App\Models\InformationBlock;
 use App\Models\Product;
 use App\Models\ProductGroup;
 use App\Models\Profile;
+use App\Models\Slider;
 use App\Models\Video;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
