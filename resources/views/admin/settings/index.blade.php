@@ -28,6 +28,9 @@
                             <li class="nav-item">
                                 <a class="nav-link" data-bs-toggle="tab" href="#images">@lang('dashboard.settings.images')</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link" data-bs-toggle="tab" href="#website-sections-assets">@lang('dashboard.website_sections_assets')</a>
+                            </li>
                         </ul>
                         <div class="tab-content mt-3">
                             <div class="tab-pane active" id="general">
@@ -38,6 +41,9 @@
                             </div>
                             <div class="tab-pane" id="images">
                                 @include('admin.settings.includes.images')
+                            </div>
+                            <div class="tab-pane" id="website-sections-assets">
+                                @include('admin.settings.includes.website-sections-assets')
                             </div>
                         </div>
                     </div>

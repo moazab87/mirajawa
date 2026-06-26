@@ -111,4 +111,12 @@ return [
     'mirajawa_video' => 'فيديو MIRAJAWA',
     'watch_video' => 'مشاهدة الفيديو',
     'no_videos_available' => 'لا توجد فيديوهات متاحة حالياً.',
+    'sliders' => 'السلايدرز',
+    'download' => 'تحميل',
+    'takara_project' => 'مشروع TAKARA',
+    'takara_project_description' => 'يوضح مشروع TAKARA فرص التعاون بين MIRAJAWA وشركائها في مجال تدوير الموارد وخلق قيمة مستدامة بين مصر واليابان.',
+    'download_takara_project_file' => 'تحميل ملف مشروع TAKARA',
+    'mirajawa_slider' => 'سلايدر MIRAJAWA',
+    'carousel_previous' => 'الشريحة السابقة',
+    'carousel_next' => 'الشريحة التالية',
 ];

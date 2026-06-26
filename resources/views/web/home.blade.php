@@ -5,100 +5,76 @@
     ?: __('website.hero_default_subtitle')), 160))
 
 @section('content')
+    @php
+        $welcomeBg = settingBackgroundImageUrl('home_welcome_background_image');
+        $slidersBg = settingBackgroundImageUrl('home_sliders_background_image');
+        $aboutBg = settingBackgroundImageUrl('home_about_background_image');
+        $takaraBg = settingBackgroundImageUrl('home_takara_background_image');
+        $takaraFileUrl = settingFileUrl('takara_project_file');
+        $takaraFileName = getSettingValue('takara_project_file');
+    @endphp
 
-
-    @if ($welcomePage && $welcomePage->description)
-        <section id="welcome-section" class="mj-section mj-section--welcome-banner">
-            <div class="mj-welcome-banner__overlay" aria-hidden="true"></div>
-            <div class="mj-container mj-welcome-banner__content">
+    @if ($welcomePage)
+        <section id="welcome-section" @class([
+            'mj-home-welcome',
+            $welcomeBg
+                ? 'mj-home-welcome--image mj-bg-section--image'
+                : 'mj-home-welcome--light',
+        ])
+            @if ($welcomeBg) style="--mj-bg-image: url('{{ $welcomeBg }}')" @endif>
+            @if ($welcomeBg)
+                <div class="mj-bg-section__overlay" aria-hidden="true"></div>
+            @endif
+            <div class="mj-container mj-home-welcome__inner">
                 @include('web.partials.section-heading', [
                     'number' => '01',
                     'label' => __('website.welcome'),
                     'title' => $welcomePage->name,
                     'text' => $welcomePage->sub_title,
                 ])
-                <div class="mj-content mj-content-narrow mj-reveal mj-welcome-banner__text">
-                    {!! $welcomePage->description !!}
-                </div>
-                <div class="mj-hero__actions">
-                    <a href="{{ route('web.products.index') }}" class="mj-btn mj-btn--gold mj-btn--lg">
+                @if ($welcomePage->description)
+                    <div class="mj-content mj-content-narrow mj-reveal mj-home-welcome__description">
+                        {!! $welcomePage->description !!}
+                    </div>
+                @endif
+                <div class="mj-home-welcome__actions mj-reveal">
+                    <a href="{{ route('web.products.index') }}" @class([
+                        'mj-btn',
+                        'mj-btn--lg',
+                        $welcomeBg ? 'mj-btn--gold' : 'mj-btn--primary',
+                    ])>
                         <i class="bi bi-box-seam" aria-hidden="true"></i> {{ __('website.view_products') }}
                     </a>
-                    <a href="{{ route('web.request-information.create') }}" class="mj-btn mj-btn--ghost mj-btn--lg">
+                    <a href="{{ route('web.request-information.create') }}" @class([
+                        'mj-btn',
+                        'mj-btn--lg',
+                        $welcomeBg ? 'mj-btn--ghost' : 'mj-btn--outline',
+                    ])>
                         {{ __('website.request_information') }}
                     </a>
                 </div>
             </div>
         </section>
     @endif
-    <section class="mj-hero" aria-label="{{ __('website.home') }}">
-        @php
-            $bgImage = websiteBackgroundImage();
-            $hasSlides = $sliders->count() > 0;
-        @endphp
 
-        @if ($hasSlides)
-            @foreach ($sliders as $slider)
-                @php $media = sliderMediaUrl($slider); @endphp
-                <div class="mj-hero__slide {{ $loop->first ? 'active' : '' }}"
-                    @if ($loop->first) aria-hidden="false" @else aria-hidden="true" @endif>
-                    <div class="mj-hero__media"
-                        @if ($media && !$media['is_video']) style="background-image:url('{{ $media['url'] }}')" @elseif($bgImage) style="background-image:url('{{ $bgImage }}')" @endif>
-                        @if ($media && $media['is_video'])
-                            <video autoplay muted loop playsinline>
-                                <source src="{{ $media['url'] }}" type="{{ $media['mime'] }}">
-                            </video>
-                        @endif
-                    </div>
-                    <div class="mj-hero__overlay"></div>
-                </div>
-            @endforeach
-        @else
-            <div class="mj-hero__slide active">
-                <div class="mj-hero__media"
-                    @if ($bgImage) style="background-image:url('{{ $bgImage }}')" @endif></div>
-                <div class="mj-hero__overlay"></div>
-            </div>
-        @endif
-
-        <div class="mj-container mj-hero__content">
-            @php
-                $firstSlider = $sliders->first();
-                $heroTitle = $firstSlider?->title ?? ($welcomePage?->name ?? __('website.hero_default_title'));
-                $heroSubtitle =
-                    $firstSlider?->description ?? ($welcomePage?->description ?? __('website.hero_default_subtitle'));
-            @endphp
-            <span class="mj-hero__eyebrow">{{ config('app.name') }}</span>
-            <h1 class="mj-hero__title">{{ $heroTitle }}</h1>
-            <p class="mj-hero__subtitle">{!! Str::limit(strip_tags($heroSubtitle), 220) !!}</p>
-        </div>
-
-        @if ($hasSlides && $sliders->count() > 1)
-            <div class="mj-hero__dots" role="tablist" aria-label="{{ __('website.hero_slides') }}">
-                @foreach ($sliders as $slider)
-                    <button type="button" class="mj-hero__dot {{ $loop->first ? 'active' : '' }}" role="tab"
-                        aria-label="{{ __('website.slide') }} {{ $loop->iteration }}"></button>
-                @endforeach
-            </div>
-        @endif
-
-        <a href="#welcome-section" class="mj-hero__scroll d-none d-md-flex" aria-label="{{ __('website.scroll_down') }}">
-            <i class="bi bi-chevron-down" aria-hidden="true"></i>
-        </a>
-    </section>
-
+    @include('web.partials.home-sliders', [
+        'sliders' => $sliders,
+        'sectionBackground' => $slidersBg,
+    ])
     @if ($aboutPage || $profiles->count())
-        <section class="mj-section mj-section--white">
+        <x-web.background-section class="mj-home-about {{ $aboutBg ? '' : 'mj-home-about--plain' }}" :background-image="$aboutBg"
+            :overlay="(bool) $aboutBg">
             <div class="mj-container">
                 @include('web.partials.section-heading', [
-                    'number' => '02',
-                    'label' => __('website.who_we_are'),
+                    'number' => '03',
+                    'label' => __('website.about_us'),
                     'title' => $aboutPage?->name ?? __('website.about_us'),
+                    'text' => $aboutPage?->sub_title,
                 ])
                 <div class="row g-4">
                     @if ($aboutPage && $aboutPage->description)
                         <div @class(['mj-reveal', $profiles->count() ? 'col-md-6' : 'col-12'])>
-                            <div class="mj-content">{!! $aboutPage->description !!}</div>
+                            <div class="mj-home-about__copy mj-content">{!! $aboutPage->description !!}</div>
                         </div>
                     @endif
                     @foreach ($profiles as $profile)
@@ -116,9 +92,8 @@
                     <a href="{{ route('web.about') }}" class="mj-btn mj-btn--outline">{{ __('website.read_more') }}</a>
                 </div>
             </div>
-        </section>
+        </x-web.background-section>
     @endif
-
     {{-- @if ($informationBlocks->count())
         <section class="mj-section mj-section--white">
             <div class="mj-container">
@@ -186,63 +161,29 @@
             </div>
         </section>
     @endif --}}
-
-    @if ($categories->count() || $featuredProducts->count())
-        <section class="mj-section mj-section--beige">
-            <div class="mj-container">
-                @include('web.partials.section-heading', [
-                    'number' => '06',
-                    'label' => __('website.products'),
-                    'title' => __('website.featured_products'),
-                ])
-                @if ($categories->count())
-                    <div class="mj-grid mj-grid--3 mb-4">
-                        @foreach ($categories->take(3) as $category)
-                            @include('web.components.category-card', ['category' => $category])
-                        @endforeach
-                    </div>
-                @endif
-                @if ($featuredProducts->count())
-                    <div class="mj-grid mj-grid--3">
-                        @foreach ($featuredProducts as $product)
-                            @include('web.components.product-card', ['product' => $product])
-                        @endforeach
-                    </div>
-                @endif
-                <div class="mj-text-center mj-mt-section">
-                    <a href="{{ route('web.products.index') }}"
-                        class="mj-btn mj-btn--primary">{{ __('website.view_all') }}</a>
-                </div>
+    <x-web.background-section class="mj-home-takara" :background-image="$takaraBg" :overlay="(bool) $takaraBg">
+        <div class="mj-container">
+            @include('web.partials.section-heading', [
+                'number' => '04',
+                'label' => __('website.takara_project'),
+                'title' => __('website.takara_project'),
+            ])
+            <div class="mj-content mj-content-narrow mj-text-center mj-reveal">
+                <p class="mj-section-heading__text">{{ __('website.takara_project_description') }}</p>
             </div>
-        </section>
-    @endif
-
-    @if ($histories->count())
-        <section class="mj-section mj-section--white">
-            <div class="mj-container">
-                @include('web.partials.section-heading', [
-                    'number' => '07',
-                    'label' => __('website.history'),
-                    'title' => __('website.company_journey'),
-                ])
-                <div class="mj-timeline mx-auto">
-                    @foreach ($histories as $history)
-                        @include('web.components.timeline-item', [
-                            'year' => $history->year,
-                            'title' => $history->name,
-                            'description' => $history->description,
-                        ])
-                    @endforeach
+            @if ($takaraFileUrl)
+                <div class="mj-text-center mj-mt-section mj-reveal mj-home-takara__download">
+                    <a href="{{ $takaraFileUrl }}" class="mj-btn mj-btn--gold mj-btn--lg"
+                        download="{{ $takaraFileName }}">
+                        <i class="bi bi-download" aria-hidden="true"></i> {{ __('website.download_takara_project_file') }}
+                    </a>
                 </div>
-                <div class="mj-text-center mj-mt-section">
-                    <a href="{{ route('web.history') }}" class="mj-btn mj-btn--outline">{{ __('website.view_all') }}</a>
-                </div>
-            </div>
-        </section>
-    @endif
+            @endif
+        </div>
+    </x-web.background-section>
 
     @if ($branches->count())
-        <section class="mj-section mj-section--beige">
+        <section class="mj-section mj-section--beige mj-home-branches">
             <div class="mj-container">
                 @include('web.partials.section-heading', [
                     'number' => '08',

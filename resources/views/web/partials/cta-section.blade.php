@@ -1,4 +1,4 @@
-<section class="mj-section mj-section--beige">
+<section class="mj-section mj-section--beige mj-cta-banner">
     <div class="mj-container mj-reveal">
         <div class="mj-cta">
             <h2 class="mj-cta__title">{{ __('website.contact_cta_title') }}</h2>

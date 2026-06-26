@@ -19,7 +19,7 @@ class StoreRequest extends FormRequest
         return array_merge(
             $this->translatableRules(['title' => false, 'description' => false]),
             [
-                'video' => 'required|file|mimes:mp4,webm,mov|max:102400',
+                'video' => 'required|file|mimes:mp4,webm,mov|max:307200',
                 'status' => generalStatusRule(),
                 'sort_order' => 'nullable|integer|min:0',
             ]

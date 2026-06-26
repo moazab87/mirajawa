@@ -2,7 +2,7 @@
     <div class="mj-container mj-header__inner">
         <a class="mj-logo" href="{{ route('web.home') }}" aria-label="{{ __('website.breadcrumb_home') }} — {{ config('app.name') }}">
             <img src="{{ getSettingImageLink('logo', true) ?: getSettingImageLink('logo') }}"
-                 alt="{{ config('app.name') }}" width="160" height="44" loading="eager">
+                 alt="{{ config('app.name') }}" width="180" height="48" loading="eager">
         </a>
 
         <div class="mj-header__nav-group">

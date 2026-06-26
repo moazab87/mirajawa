@@ -7,6 +7,7 @@
     @include('web.partials.page-hero', [
         'title' => $page?->name ?? __('website.about_us'),
         'subtitle' => $page?->sub_title ?? null,
+        'backgroundImage' => settingBackgroundImageUrl('about_page_background_image'),
         'breadcrumbs' => [
             __('website.breadcrumb_home') => route('web.home'),
             __('website.about_us') => route('web.about'),

@@ -19,7 +19,7 @@ class UpdateRequest extends FormRequest
         return array_merge(
             $this->translatableRules(['title' => false, 'description' => false]),
             [
-                'video' => 'nullable|file|mimes:mp4,webm,mov|max:102400',
+                'video' => 'nullable|file|mimes:mp4,webm,mov|max:307200',
                 'status' => generalStatusRule(),
                 'sort_order' => 'nullable|integer|min:0',
             ]

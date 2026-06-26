@@ -111,4 +111,12 @@ return [
     'mirajawa_video' => 'MIRAJAWA動画',
     'watch_video' => '動画を見る',
     'no_videos_available' => '現在、利用可能な動画はありません。',
+    'sliders' => 'スライダー',
+    'download' => 'ダウンロード',
+    'takara_project' => 'TAKARAプロジェクト',
+    'takara_project_description' => 'TAKARAプロジェクトは、MIRAJAWAとパートナー企業が日本とエジプトの間で資源循環と持続可能な価値創造を目指す取り組みです。',
+    'download_takara_project_file' => 'TAKARAプロジェクト資料をダウンロード',
+    'mirajawa_slider' => 'MIRAJAWAスライダー',
+    'carousel_previous' => '前のスライド',
+    'carousel_next' => '次のスライド',
 ];

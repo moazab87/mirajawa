@@ -5,7 +5,7 @@
                 <div class="mj-footer__brand-row">
                     <a href="{{ route('web.home') }}" class="mj-footer__logo-link">
                         <img src="{{ getSettingImageLink('logo', true) ?: getSettingImageLink('logo') }}"
-                             alt="{{ config('app.name') }}" class="mj-footer__logo" width="160" height="42" loading="lazy">
+                             alt="{{ config('app.name') }}" class="mj-footer__logo" width="180" height="46" loading="lazy">
                     </a>
                     @if($siteSinceYear ?? getSettingValue('since_year'))
                         <span class="mj-since-badge">

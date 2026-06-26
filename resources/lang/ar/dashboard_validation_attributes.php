@@ -77,4 +77,10 @@ return [
     'message'          => 'الرسالة',
     'postal_code'      => 'الرمز البريدي',
     'media'            => 'الوسائط',
+    'home_welcome_background_image' => 'صورة خلفية سكشن الترحيب',
+    'home_sliders_background_image' => 'صورة خلفية سكشن السلايدرز',
+    'home_about_background_image' => 'صورة خلفية سكشن من نحن',
+    'home_takara_background_image' => 'صورة خلفية سكشن مشروع TAKARA',
+    'about_page_background_image' => 'صورة خلفية صفحة من نحن',
+    'takara_project_file' => 'ملف مشروع TAKARA',
 ];
