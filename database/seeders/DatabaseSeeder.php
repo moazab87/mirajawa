@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             CategorySeeder::class,
             ProductGroupSeeder::class,
             FixedPageSeeder::class,
+            CompanyProfileDownloadSeeder::class,
             ProductSeeder::class,
             SliderSeeder::class,
             SocialSeeder::class,

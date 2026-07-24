@@ -90,6 +90,7 @@ return [
     'home_takara_background_image' => 'TAKARAプロジェクトセクション背景画像',
     'about_page_background_image' => 'Aboutページ背景画像',
     'takara_project_file' => 'TAKARAプロジェクト資料',
+    'company_profile_file' => '会社概要ファイル',
     'current_file' => '現在のファイル',
     'download_file' => 'ファイルをダウンロード',
     'replace_file' => 'ファイルを差し替え',

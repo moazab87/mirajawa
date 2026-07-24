@@ -83,4 +83,5 @@ return [
     'home_takara_background_image' => 'TAKARA Project Section Background Image',
     'about_page_background_image' => 'About Page Background Image',
     'takara_project_file' => 'TAKARA Project File',
+    'company_profile_file' => 'Company Profile File',
 ];

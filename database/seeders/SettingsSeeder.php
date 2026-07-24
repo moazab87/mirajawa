@@ -19,6 +19,7 @@ class SettingsSeeder extends Seeder
       'home_takara_background_image' => null,
       'about_page_background_image' => null,
       'takara_project_file' => null,
+      'company_profile_file' => null,
     ];
 
     foreach ($defaults as $key => $value) {

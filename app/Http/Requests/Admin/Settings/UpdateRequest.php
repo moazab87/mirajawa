@@ -21,6 +21,7 @@ class UpdateRequest extends FormRequest
 
   private const FILE_KEYS = [
     'takara_project_file',
+    'company_profile_file',
   ];
 
   public function authorize(): bool

@@ -90,6 +90,7 @@ return [
     'home_takara_background_image' => 'صورة خلفية سكشن مشروع TAKARA',
     'about_page_background_image' => 'صورة خلفية صفحة من نحن',
     'takara_project_file' => 'ملف مشروع TAKARA',
+    'company_profile_file' => 'ملف الشركة',
     'current_file' => 'الملف الحالي',
     'download_file' => 'تحميل الملف',
     'replace_file' => 'استبدال الملف',

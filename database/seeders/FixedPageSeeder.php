@@ -57,16 +57,20 @@ class FixedPageSeeder extends Seeder
                 ],
             ],
             FixedPageSlugEnum::COMPANY_INFORMATION->value => [
-                'name' => ['ar' => 'معلومات الشركة', 'en' => 'Company Information', 'ja' => '会社情報'],
+                'name' => [
+                    'ar' => 'تحميل الملف التعريفي لشركة MIRAJAWA',
+                    'en' => 'Download MIRAJAWA Company Profile',
+                    'ja' => 'MIRAJAWA会社概要をダウンロード',
+                ],
                 'sub_title' => [
-                    'ar' => 'نظرة عامة على الشركة والهيكل التنظيمي',
-                    'en' => 'Corporate overview and organizational profile',
-                    'ja' => '企業概要と組織プロフィール',
+                    'ar' => 'الملف التعريفي الرسمي للشركة',
+                    'en' => 'Official company profile document',
+                    'ja' => '公式会社概要資料',
                 ],
                 'description' => [
-                    'ar' => '<p><strong>الاسم:</strong> ميراجاوا للاستيراد والتجارة</p><p><strong>النشاط:</strong> استيراد وتوزيع المنتجات الغذائية اليابانية</p><p><strong>الأسواق المستهدفة:</strong> مصر، الشرق الأوسط، وشمال أفريقيا</p><p>نلتزم بمعايير السلامة الغذائية والوثائق التنظيمية المطلوبة لكل سوق نخدمه.</p>',
-                    'en' => '<p><strong>Company:</strong> MIRAJAWA Import & Trading</p><p><strong>Activity:</strong> Import and distribution of Japanese food products</p><p><strong>Markets:</strong> Egypt, Middle East, and North Africa</p><p>We comply with food safety standards and regulatory documentation required for each market we serve.</p>',
-                    'ja' => '<p><strong>会社名:</strong> MIRAJAWA Import & Trading</p><p><strong>事業内容:</strong> 日本食品の輸入・流通</p><p><strong>対象市場:</strong> エジプト、中東、北アフリカ</p><p>各市場で求められる食品安全基準と規制書類に準拠しています。</p>',
+                    'ar' => '<p>يمكنك تحميل الملف التعريفي الرسمي للتعرف على رؤية MIRAJAWA ونشاطها التجاري وشراكاتها بين مصر واليابان.</p>',
+                    'en' => '<p>Download the official company profile to learn more about MIRAJAWA’s vision, business activities, and partnerships between Egypt and Japan.</p>',
+                    'ja' => '<p>MIRAJAWAのビジョン、事業内容、日本とエジプトをつなぐ取り組みについて、公式会社概要をご覧いただけます。</p>',
                 ],
             ],
             FixedPageSlugEnum::GREETINGS->value => [

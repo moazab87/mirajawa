@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="{{ asset('admin/assets/vendor/fonts/boxicons.css') }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.0.0/css/flag-icons.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
-    <link rel="stylesheet" href="{{ asset('css/mirajawa-website.css') }}?v=16">
+    <link rel="stylesheet" href="{{ asset('css/mirajawa-website.css') }}?v=17">
 
     @yield('css')
 </head>

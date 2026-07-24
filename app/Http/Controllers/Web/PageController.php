@@ -79,6 +79,25 @@ class PageController extends Controller
 
     public function companyProfileDownload(): View
     {
-        return view('web.pages.company-profile-download');
+        $page = $this->content->fixedPage(FixedPageSlugEnum::COMPANY_INFORMATION);
+        $companyProfileFileName = getSettingValue('company_profile_file');
+        $companyProfileFileUrl = settingFileUrl('company_profile_file');
+        $fileExtension = $companyProfileFileName
+            ? strtolower(pathinfo($companyProfileFileName, PATHINFO_EXTENSION))
+            : null;
+
+        $fileTypeLabel = match ($fileExtension) {
+            'pdf' => __('website.pdf_file'),
+            'doc', 'docx' => __('website.word_file'),
+            'ppt', 'pptx' => __('website.pptx_file'),
+            default => $fileExtension ? strtoupper($fileExtension) : null,
+        };
+
+        return view('web.pages.company-profile-download', compact(
+            'page',
+            'companyProfileFileName',
+            'companyProfileFileUrl',
+            'fileTypeLabel',
+        ));
     }
 }
