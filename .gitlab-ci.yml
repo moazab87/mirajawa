@@ -65,6 +65,8 @@ deploy:
     # Load private key
     - test -s "$SSH_PRIVATE_KEY"
     - chmod 600 "$SSH_PRIVATE_KEY"
+    - head -n 1 "$SSH_PRIVATE_KEY"
+    - tail -n 1 "$SSH_PRIVATE_KEY"
     - ssh-keygen -y -f "$SSH_PRIVATE_KEY" > /dev/null
     - eval "$(ssh-agent -s)"
     - ssh-add "$SSH_PRIVATE_KEY"
