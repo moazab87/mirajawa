@@ -43,3 +43,7 @@ Route::post('/request-information', [InformationRequestController::class, 'store
 
 Route::redirect('/categories', '/products');
 Route::get('/categories/{id}', fn ($id) => redirect()->route('web.products.index', ['category' => $id]));
+
+Route::get('testing', function () {
+    return 'test CI/CD';
+});
