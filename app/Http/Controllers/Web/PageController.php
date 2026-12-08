@@ -9,9 +9,7 @@ use Illuminate\View\View;
 
 class PageController extends Controller
 {
-    public function __construct(protected WebsiteContentService $content)
-    {
-    }
+    public function __construct(protected WebsiteContentService $content) {}
 
     public function about(): View
     {

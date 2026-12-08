@@ -2,8 +2,8 @@
 
 namespace App\Base\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Validation\ValidationException;
@@ -30,7 +30,7 @@ abstract class ApiRequest extends FormRequest
     protected function failedValidation(Validator $validator)
     {
         $errors = (new ValidationException($validator))->errors();
-        if (!empty($errors)) {
+        if (! empty($errors)) {
             $transFormedErrors = [];
             // foreach ($errors as $field => $message) {
             //     $transFormedErrors[] = [
@@ -44,9 +44,9 @@ abstract class ApiRequest extends FormRequest
 
             throw new HttpResponseException(response()->json(
                 [
-                    'status'    => false,
-                    'message'   => $transFormedErrors[array_key_first($transFormedErrors)],
-                    'errors'    => $transFormedErrors
+                    'status' => false,
+                    'message' => $transFormedErrors[array_key_first($transFormedErrors)],
+                    'errors' => $transFormedErrors,
                 ],
                 JsonResponse::HTTP_UNPROCESSABLE_ENTITY
             ));

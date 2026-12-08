@@ -71,27 +71,27 @@ class SliderService extends AbstractAdminCrudService
     {
         $disk = 'public_direct';
         $directory = 'attachments/sliders';
-        $fileName = time() . '_' . rand(1111, 9999) . '.' . $file->getClientOriginalExtension();
+        $fileName = time().'_'.rand(1111, 9999).'.'.$file->getClientOriginalExtension();
 
-        if (!Storage::disk($disk)->exists($directory)) {
+        if (! Storage::disk($disk)->exists($directory)) {
             Storage::disk($disk)->makeDirectory($directory);
         }
 
         $file->storeAs($directory, $fileName, $disk);
 
         $slider->attachments()->create([
-            'disk'          => $disk,
-            'file_name'     => $fileName,
+            'disk' => $disk,
+            'file_name' => $fileName,
             'original_name' => $file->getClientOriginalName(),
-            'mime'          => $file->getMimeType(),
-            'size'          => $file->getSize(),
-            'variants'      => null,
+            'mime' => $file->getMimeType(),
+            'size' => $file->getSize(),
+            'variants' => null,
         ]);
     }
 
     private function deleteAttachmentFile(Attachment $attachment): void
     {
-        $filePath = storage_path('app/public/attachments/sliders/' . $attachment->file_name);
+        $filePath = storage_path('app/public/attachments/sliders/'.$attachment->file_name);
         if (file_exists($filePath)) {
             unlink($filePath);
         }

@@ -19,7 +19,7 @@ class ProductGroupSeeder extends Seeder
 
         foreach ($map as $categoryEn => $name) {
             $category = Category::all()->first(fn ($c) => $c->getTranslation('name', 'en') === $categoryEn);
-            if (!$category) {
+            if (! $category) {
                 continue;
             }
 

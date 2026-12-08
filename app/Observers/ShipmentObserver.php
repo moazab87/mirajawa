@@ -10,8 +10,8 @@ class ShipmentObserver
     {
         if ($shipment->wasChanged('stock')) {
             $shipment->histories()->create([
-                'last_stock'  => (int) $shipment->getOriginal('stock'),
-                'new_stock'   => (int) $shipment->stock,
+                'last_stock' => (int) $shipment->getOriginal('stock'),
+                'new_stock' => (int) $shipment->stock,
                 'change_type' => request()->input('change_type'),
             ]);
         }

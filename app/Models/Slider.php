@@ -12,11 +12,14 @@ use Spatie\Translatable\HasTranslations;
 
 class Slider extends Model
 {
-    use SoftDeletes, HasTranslations, HasGeneralStatus, TranslatableDisplayTrait;
+    use HasGeneralStatus, HasTranslations, SoftDeletes, TranslatableDisplayTrait;
 
-    const FILE_KEY    = 'image';
-    const IMAGEPATH   = 'sliders';
+    const FILE_KEY = 'image';
+
+    const IMAGEPATH = 'sliders';
+
     const FOLDER_NAME = 'sliders';
+
     const SINGLE_NAME = 'slider';
 
     protected $fillable = [

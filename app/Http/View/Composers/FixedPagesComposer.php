@@ -15,4 +15,3 @@ class FixedPagesComposer
         $view->with('fixedPages', FixedPage::all());
     }
 }
-

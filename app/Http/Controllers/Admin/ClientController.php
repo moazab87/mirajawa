@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Base\Repositories\BaseCrudRepository;
 use App\Http\Requests\Admin\Client\StoreClientRequest;
-use App\Http\Requests\Admin\Client\UpdatClientsRequest;
 use App\Models\Client;
 use App\Services\Admin\ClientService;
 
@@ -18,9 +17,9 @@ class ClientController extends BaseCrudRepository
 
     public function setData()
     {
-        $this->model            = new Client();
-        $this->storeRequest     = StoreClientRequest::class;
-        $this->updateRequest    = StoreClientRequest::class;
+        $this->model = new Client;
+        $this->storeRequest = StoreClientRequest::class;
+        $this->updateRequest = StoreClientRequest::class;
     }
 
     public function create()

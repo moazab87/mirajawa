@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 class WalletTransaction extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'wallet_id',
         'type',
@@ -25,15 +26,13 @@ class WalletTransaction extends Model
 
     public function getTypeTextAttribute()
     {
-        return __('admin.wallet_type_' . WalletTransactionEnum::nameFor($this->type));
+        return __('admin.wallet_type_'.WalletTransactionEnum::nameFor($this->type));
     }
-
 
     public function wallet()
     {
         return $this->belongsTo(Wallet::class, 'wallet_id', 'id');
     }
-
 
     public function transactionable()
     {

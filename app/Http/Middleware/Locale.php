@@ -7,15 +7,14 @@ use Illuminate\Support\Facades\App;
 
 class Locale
 {
-
     public function handle($request, Closure $next)
     {
         date_default_timezone_set('Africa/Cairo');
         $allowedLanguages = config('app.locales'); // ['en', 'ja', 'ar']
         $defaultLocale = 'en'; // Use 'en' as default instead of config('app.locale') which is 'ar'
-        
-        if ($request->hasHeader("lang")) {
-            $headerLang = $request->header("lang");
+
+        if ($request->hasHeader('lang')) {
+            $headerLang = $request->header('lang');
             // Validate header language is in allowed list
             $locale = in_array($headerLang, $allowedLanguages) ? $headerLang : $defaultLocale;
             App::setLocale($locale);

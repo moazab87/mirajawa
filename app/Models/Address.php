@@ -11,10 +11,12 @@ use Spatie\Translatable\HasTranslations;
 
 class Address extends Model
 {
-    use SoftDeletes, HasTranslations, HasGeneralStatus, TranslatableDisplayTrait;
+    use HasGeneralStatus, HasTranslations, SoftDeletes, TranslatableDisplayTrait;
 
     const FILE_KEY = 'image';
+
     const FOLDER_NAME = 'addresses';
+
     const SINGLE_NAME = 'address';
 
     protected $fillable = ['name', 'description', 'map_desc', 'address', 'lat', 'lng', 'status'];
@@ -25,7 +27,7 @@ class Address extends Model
 
     protected $casts = [
         'status' => GeneralStatusEnum::class,
-        'lat'    => 'decimal:7',
-        'lng'    => 'decimal:7',
+        'lat' => 'decimal:7',
+        'lng' => 'decimal:7',
     ];
 }

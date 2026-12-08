@@ -22,13 +22,13 @@ class CreateUser extends FormRequest
     public function rules(): array
     {
         return [
-            'first_name'        => 'required|string|max:255',
-            'last_name'         => 'required|string|max:255',
-            'phone'             => 'required|numeric|digits_between:9,14|unique:users,phone,NULL,id,deleted_at,NULL',
-            'email'             => 'required|string|email|max:255|unique:users,email',
-            'lang'              => 'required|in:ar,en',
-            'password'          => 'required|string|min:8',
-            'image'             => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'first_name' => 'required|string|max:255',
+            'last_name' => 'required|string|max:255',
+            'phone' => 'required|numeric|digits_between:9,14|unique:users,phone,NULL,id,deleted_at,NULL',
+            'email' => 'required|string|email|max:255|unique:users,email',
+            'lang' => 'required|in:ar,en',
+            'password' => 'required|string|min:8',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ];
     }
 
@@ -38,5 +38,4 @@ class CreateUser extends FormRequest
             'phone' => fixPhone($this->phone),
         ]);
     }
-
 }

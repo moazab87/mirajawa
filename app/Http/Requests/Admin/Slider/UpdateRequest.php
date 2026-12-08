@@ -2,6 +2,4 @@
 
 namespace App\Http\Requests\Admin\Slider;
 
-class UpdateRequest extends StoreRequest
-{
-}
+class UpdateRequest extends StoreRequest {}

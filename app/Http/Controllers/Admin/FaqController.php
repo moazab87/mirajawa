@@ -20,11 +20,10 @@ class FaqController extends BaseAdminCrudController
         return $this->faqService;
     }
 
-
     public function setData(): void
     {
-        $this->model         = new Faq();
-        $this->storeRequest  = StoreRequest::class;
+        $this->model = new Faq;
+        $this->storeRequest = StoreRequest::class;
         $this->updateRequest = UpdateRequest::class;
     }
 }

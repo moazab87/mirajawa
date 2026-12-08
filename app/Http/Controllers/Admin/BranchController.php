@@ -22,11 +22,10 @@ class BranchController extends BaseAdminCrudController
         return $this->branchService;
     }
 
-
     public function setData(): void
     {
-        $this->model         = new Branch();
-        $this->storeRequest  = StoreRequest::class;
+        $this->model = new Branch;
+        $this->storeRequest = StoreRequest::class;
         $this->updateRequest = UpdateRequest::class;
     }
 

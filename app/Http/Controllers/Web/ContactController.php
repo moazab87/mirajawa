@@ -13,9 +13,7 @@ use Illuminate\View\View;
 
 class ContactController extends Controller
 {
-    public function __construct(protected WebsiteContentService $content)
-    {
-    }
+    public function __construct(protected WebsiteContentService $content) {}
 
     public function index(): View
     {

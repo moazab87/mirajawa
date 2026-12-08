@@ -57,7 +57,7 @@ class BranchService extends AbstractAdminCrudService
 
     public function deleteImage(BranchImage $image): array
     {
-        deleteImage(public_path('uploads/' . BranchImage::IMAGEPATH . '/' . $image->image));
+        deleteImage(public_path('uploads/'.BranchImage::IMAGEPATH.'/'.$image->image));
         $image->delete();
 
         return ['key' => 'success', 'msg' => __('dashboard.branches.deleted_successfully')];

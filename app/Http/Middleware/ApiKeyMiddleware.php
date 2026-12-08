@@ -9,7 +9,8 @@ use Symfony\Component\HttpFoundation\Response;
 
 class ApiKeyMiddleware
 {
-    use apiResponse ;
+    use apiResponse;
+
     /**
      * Handle an incoming request.
      *
@@ -19,9 +20,10 @@ class ApiKeyMiddleware
     {
         $apiKey = $request->header('api-key');
 
-        if($apiKey != config('app.apiKey')){
+        if ($apiKey != config('app.apiKey')) {
             return $this->unauthenticatedReturn();
         }
+
         return $next($request);
     }
 }

@@ -47,8 +47,8 @@ return [
 
         // store
         'store' => [
-            'driver'    => 'session',
-            'provider'  => 'stores',
+            'driver' => 'session',
+            'provider' => 'stores',
         ],
     ],
 

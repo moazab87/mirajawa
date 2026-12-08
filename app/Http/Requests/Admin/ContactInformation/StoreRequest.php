@@ -19,9 +19,9 @@ class StoreRequest extends FormRequest
         return array_merge(
             $this->translatableRules(['name' => true, 'description' => false]),
             [
-                'phone'  => 'nullable|string|max:30',
+                'phone' => 'nullable|string|max:30',
                 'status' => generalStatusRule(),
-                'image'  => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
+                'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
             ]
         );
     }

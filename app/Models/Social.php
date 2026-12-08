@@ -9,10 +9,13 @@ class Social extends Model
 {
     use SoftDeletes;
 
-    const FILE_KEY          = null;
-    const IMAGEPATH         = 'socials';
-    const FOLDER_NAME       = 'socials';
-    const SINGLE_NAME       = 'social';
+    const FILE_KEY = null;
+
+    const IMAGEPATH = 'socials';
+
+    const FOLDER_NAME = 'socials';
+
+    const SINGLE_NAME = 'social';
 
     protected $fillable = [
         'name',
@@ -27,4 +30,3 @@ class Social extends Model
 
     const SEARCH_ATTRIBUTES = ['name', 'url'];
 }
-

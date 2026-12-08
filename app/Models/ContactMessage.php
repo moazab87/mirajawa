@@ -11,6 +11,7 @@ class ContactMessage extends Model
     use SoftDeletes;
 
     const FOLDER_NAME = 'contactMessages';
+
     const SINGLE_NAME = 'contactMessage';
 
     protected $fillable = ['name', 'email', 'company_name', 'phone', 'message', 'status'];

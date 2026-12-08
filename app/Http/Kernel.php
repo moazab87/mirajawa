@@ -2,10 +2,8 @@
 
 namespace App\Http;
 
-use App\Http\Middleware\ApiKeyMiddleware;
 use App\Http\Middleware\CheckLangMiddleware;
 use App\Http\Middleware\IsBlockedMiddleware;
-use App\Http\Middleware\UserLoginMiddleware;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 
 class Kernel extends HttpKernel
@@ -50,7 +48,7 @@ class Kernel extends HttpKernel
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
             // \App\Http\Middleware\Locale::class,
             CheckLangMiddleware::class,
-            IsBlockedMiddleware::class
+            IsBlockedMiddleware::class,
         ],
     ];
 
@@ -62,22 +60,22 @@ class Kernel extends HttpKernel
      * @var array<string, class-string|string>
      */
     protected $middlewareAliases = [
-        'auth'             => \App\Http\Middleware\Authenticate::class,
-        'auth.basic'       => \Illuminate\Auth\Middleware\AuthenticateWithBasicAuth::class,
-        'auth.session'     => \Illuminate\Session\Middleware\AuthenticateSession::class,
-        'cache.headers'    => \Illuminate\Http\Middleware\SetCacheHeaders::class,
-        'can'              => \Illuminate\Auth\Middleware\Authorize::class,
-        'guest'            => \App\Http\Middleware\RedirectIfAuthenticated::class,
+        'auth' => \App\Http\Middleware\Authenticate::class,
+        'auth.basic' => \Illuminate\Auth\Middleware\AuthenticateWithBasicAuth::class,
+        'auth.session' => \Illuminate\Session\Middleware\AuthenticateSession::class,
+        'cache.headers' => \Illuminate\Http\Middleware\SetCacheHeaders::class,
+        'can' => \Illuminate\Auth\Middleware\Authorize::class,
+        'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
         'password.confirm' => \Illuminate\Auth\Middleware\RequirePassword::class,
-        'signed'           => \App\Http\Middleware\ValidateSignature::class,
-        'throttle'         => \Illuminate\Routing\Middleware\ThrottleRequests::class,
-        'verified'         => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
-        'isAdmin'          => \App\Http\Middleware\isAdminMiddleware::class,
-        'role'             => \App\Http\Middleware\hasRoleMiddleware::class,
+        'signed' => \App\Http\Middleware\ValidateSignature::class,
+        'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
+        'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
+        'isAdmin' => \App\Http\Middleware\isAdminMiddleware::class,
+        'role' => \App\Http\Middleware\hasRoleMiddleware::class,
 
-        'is-active'                         => \App\Http\Middleware\CheckAuthStatusMiddleware::class,
-        'OptionalSanctumMiddleware'         => \App\Http\Middleware\OptionalSanctumMiddleware::class,
+        'is-active' => \App\Http\Middleware\CheckAuthStatusMiddleware::class,
+        'OptionalSanctumMiddleware' => \App\Http\Middleware\OptionalSanctumMiddleware::class,
 
-        'is-vendor'                      => \App\Http\Middleware\VendorOwnershipMiddleware::class,
+        'is-vendor' => \App\Http\Middleware\VendorOwnershipMiddleware::class,
     ];
 }

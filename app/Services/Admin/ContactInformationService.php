@@ -46,7 +46,7 @@ class ContactInformationService extends AbstractAdminCrudService
     {
         if (isset($data['image']) && is_file($data['image'])) {
             if ($model?->image) {
-                deleteImage(public_path('uploads/contact_information/' . $model->image));
+                deleteImage(public_path('uploads/contact_information/'.$model->image));
             }
             $data['image'] = uploadImage(ContactInformation::IMAGEPATH, $data['image']);
         } else {

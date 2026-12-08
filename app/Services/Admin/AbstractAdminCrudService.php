@@ -29,10 +29,10 @@ abstract class AbstractAdminCrudService
     protected function basePageData(): array
     {
         return [
-            'active'     => $this->activeKey(),
-            'title'      => __("dashboard.{$this->dashboardModule()}.index"),
+            'active' => $this->activeKey(),
+            'title' => __("dashboard.{$this->dashboardModule()}.index"),
             'singleName' => $this->singleName(),
-            'route'      => route("admin.{$this->routeKey()}.index"),
+            'route' => route("admin.{$this->routeKey()}.index"),
         ];
     }
 
@@ -44,7 +44,7 @@ abstract class AbstractAdminCrudService
     public function create(): View
     {
         return $this->renderForm("admin.{$this->routeKey()}.create", [
-            'subTitle'   => __("dashboard.{$this->dashboardModule()}.create"),
+            'subTitle' => __("dashboard.{$this->dashboardModule()}.create"),
             'storeRoute' => route("admin.{$this->routeKey()}.store"),
         ]);
     }
@@ -52,9 +52,9 @@ abstract class AbstractAdminCrudService
     public function edit(Model $model): View
     {
         return $this->renderForm("admin.{$this->routeKey()}.edit", [
-            'subTitle'    => __("dashboard.{$this->dashboardModule()}.edit"),
+            'subTitle' => __("dashboard.{$this->dashboardModule()}.edit"),
             'updateRoute' => route("admin.{$this->routeKey()}.update", $model->id),
-            'model'       => $model,
+            'model' => $model,
         ]);
     }
 

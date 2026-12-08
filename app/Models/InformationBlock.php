@@ -11,9 +11,10 @@ use Spatie\Translatable\HasTranslations;
 
 class InformationBlock extends Model
 {
-    use SoftDeletes, HasTranslations, HasGeneralStatus, TranslatableDisplayTrait;
+    use HasGeneralStatus, HasTranslations, SoftDeletes, TranslatableDisplayTrait;
 
     const FOLDER_NAME = 'informationBlocks';
+
     const SINGLE_NAME = 'informationBlock';
 
     protected $fillable = ['name', 'description', 'status'];

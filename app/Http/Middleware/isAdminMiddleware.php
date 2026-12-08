@@ -3,9 +3,7 @@
 namespace App\Http\Middleware;
 
 use Closure;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\App;
-use Termwind\Components\Dd;
 
 class isAdminMiddleware
 {
@@ -19,9 +17,10 @@ class isAdminMiddleware
     protected $openRoutes = [
         'AdminPanel/auth/*',
     ];
+
     public function handle($request, Closure $next)
     {
-        if(!in_array($request->path(), $this->openRoutes)){
+        if (! in_array($request->path(), $this->openRoutes)) {
             if ($request->user() != null) {
                 if ($request->user()->role == '1') {
                     $locale = $request->user()->language;
@@ -29,14 +28,16 @@ class isAdminMiddleware
                         App::setLocale($locale);
                     }
                     if ($locale === null) {
-                        $request->session()->put('Lang',config('app.locale'));
+                        $request->session()->put('Lang', config('app.locale'));
                     }
+
                     return $next($request);
-              }else {
-                return redirect()->route('web.home');
-              }
+                } else {
+                    return redirect()->route('web.home');
+                }
             }
         }
+
         return redirect()->route('admin.admin.login');
     }
 }

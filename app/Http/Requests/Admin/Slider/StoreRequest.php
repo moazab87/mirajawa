@@ -20,7 +20,7 @@ class StoreRequest extends FormRequest
             $this->translatableRules(['title' => true, 'description' => false]),
             [
                 'status' => generalStatusRule(),
-                'media'  => 'nullable|file|mimes:jpg,jpeg,png,webp,mp4,avi,mov,wmv|max:51200',
+                'media' => 'nullable|file|mimes:jpg,jpeg,png,webp,mp4,avi,mov,wmv|max:51200',
             ]
         );
     }

@@ -20,14 +20,15 @@ class VendorControllerTest extends TestCase
     use RefreshDatabase, WithFaker;
 
     protected $admin;
+
     protected $city;
+
     protected $carTypes;
+
     protected $specializations;
 
     /**
      * Setup the test environment.
-     *
-     * @return void
      */
     protected function setUp(): void
     {
@@ -152,7 +153,7 @@ class VendorControllerTest extends TestCase
         // Check updated fields
         $this->assertEquals('Updated Vendor', $vendor->getTranslation('name', 'en'));
         $this->assertEquals('987654321', $vendor->phone);
-        $this->assertTrue((bool)$vendor->is_featured);
+        $this->assertTrue((bool) $vendor->is_featured);
 
         // Check relationships
         $this->assertEquals(1, $vendor->carTypes()->count());
@@ -183,7 +184,7 @@ class VendorControllerTest extends TestCase
 
         // Refresh vendor from database
         $vendor->refresh();
-        $this->assertTrue((bool)$vendor->is_featured);
+        $this->assertTrue((bool) $vendor->is_featured);
 
         // Toggle again to unfeatured
         $response = $this->post(route('vendors.toggle-featured'), [
@@ -198,7 +199,7 @@ class VendorControllerTest extends TestCase
 
         // Refresh vendor from database
         $vendor->refresh();
-        $this->assertFalse((bool)$vendor->is_featured);
+        $this->assertFalse((bool) $vendor->is_featured);
     }
 
     /**

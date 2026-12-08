@@ -8,17 +8,21 @@ use Illuminate\Support\Facades\Route;
 
 abstract class BaseCrudRepository extends Controller
 {
-    protected   $model;
-    protected   $storeRequest;
-    protected   $updateRequest;
-    protected   $fileName;
-    protected   $folderName;
+    protected $model;
+
+    protected $storeRequest;
+
+    protected $updateRequest;
+
+    protected $fileName;
+
+    protected $folderName;
 
     public function __construct()
     {
         $this->setData();
-        $this->fileName     = defined($this->model::class . '::FILE_KEY') ? $this->model::FILE_KEY : null;
-        $this->folderName   = defined($this->model::class . '::FOLDER_NAME') ? $this->model::FOLDER_NAME : null;
+        $this->fileName = defined($this->model::class.'::FILE_KEY') ? $this->model::FILE_KEY : null;
+        $this->folderName = defined($this->model::class.'::FOLDER_NAME') ? $this->model::FOLDER_NAME : null;
     }
 
     abstract protected function setData();
@@ -34,8 +38,8 @@ abstract class BaseCrudRepository extends Controller
 
                 foreach ($this->model::SEARCH_ATTRIBUTES as $column) {
                     if ($this->isTranslatableColumn($column)) {
-                        $query->orWhereRaw('LOWER(JSON_UNQUOTE(JSON_EXTRACT(' . $column . ', "$.en"))) like ?', ["%{$searchTerm}%"])
-                            ->orWhereRaw('LOWER(JSON_UNQUOTE(JSON_EXTRACT(' . $column . ', "$.ar"))) like ?', ["%{$searchTerm}%"]);
+                        $query->orWhereRaw('LOWER(JSON_UNQUOTE(JSON_EXTRACT('.$column.', "$.en"))) like ?', ["%{$searchTerm}%"])
+                            ->orWhereRaw('LOWER(JSON_UNQUOTE(JSON_EXTRACT('.$column.', "$.ar"))) like ?', ["%{$searchTerm}%"]);
                     } else {
                         $query->orWhere($column, 'like', "%{$searchTerm}%");
                     }
@@ -56,7 +60,7 @@ abstract class BaseCrudRepository extends Controller
         return view("admin.{$this->folderName}.create", array_merge(
             $this->getViewData(),
             [
-                'subTitle'   => dashboard_trans($this->folderName, 'create'),
+                'subTitle' => dashboard_trans($this->folderName, 'create'),
                 'storeRoute' => route("admin.{$this->folderName}.store"),
             ]
         ));
@@ -78,7 +82,7 @@ abstract class BaseCrudRepository extends Controller
         return view("admin.{$this->folderName}.edit", array_merge(
             $this->getViewData(),
             [
-                'subTitle'    => dashboard_trans($this->folderName, 'edit'),
+                'subTitle' => dashboard_trans($this->folderName, 'edit'),
                 'updateRoute' => route("admin.{$this->folderName}.update", $id),
             ],
             compact('model')
@@ -111,6 +115,7 @@ abstract class BaseCrudRepository extends Controller
                 deleteImage(public_path("uploads/{$this->folderName}/{$image}"));
             }
         }
+
         return response()->json(['id' => $id, 'success' => true]);
     }
 
@@ -132,14 +137,14 @@ abstract class BaseCrudRepository extends Controller
         $routePrefix = "admin.{$this->folderName}";
 
         return [
-            'active'       => $this->folderName,
-            'title'        => __("dashboard.{$module}.index"),
-            'singleName'   => $this->model::SINGLE_NAME,
-            'route'        => route("{$routePrefix}.index"),
-            'createRoute'  => Route::has("{$routePrefix}.create") ? route("{$routePrefix}.create") : null,
-            'editRoute'    => Route::has("{$routePrefix}.edit") ? "{$routePrefix}.edit" : null,
-            'deleteRoute'  => Route::has("{$routePrefix}.destroy") ? "{$routePrefix}.destroy" : null,
-            'showRoute'    => Route::has("{$routePrefix}.show") ? "{$routePrefix}.show" : null,
+            'active' => $this->folderName,
+            'title' => __("dashboard.{$module}.index"),
+            'singleName' => $this->model::SINGLE_NAME,
+            'route' => route("{$routePrefix}.index"),
+            'createRoute' => Route::has("{$routePrefix}.create") ? route("{$routePrefix}.create") : null,
+            'editRoute' => Route::has("{$routePrefix}.edit") ? "{$routePrefix}.edit" : null,
+            'deleteRoute' => Route::has("{$routePrefix}.destroy") ? "{$routePrefix}.destroy" : null,
+            'showRoute' => Route::has("{$routePrefix}.show") ? "{$routePrefix}.show" : null,
         ];
     }
 

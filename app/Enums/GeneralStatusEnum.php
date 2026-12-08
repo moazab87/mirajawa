@@ -5,13 +5,13 @@ namespace App\Enums;
 enum GeneralStatusEnum: int
 {
     case INACTIVE = 0;
-    case ACTIVE   = 1;
+    case ACTIVE = 1;
 
     public function label(): string
     {
         return match ($this) {
             self::INACTIVE => __('dashboard.statuses.inactive'),
-            self::ACTIVE   => __('dashboard.statuses.active'),
+            self::ACTIVE => __('dashboard.statuses.active'),
         };
     }
 
@@ -19,7 +19,7 @@ enum GeneralStatusEnum: int
     {
         return match ($this) {
             self::INACTIVE => 'danger',
-            self::ACTIVE   => 'success',
+            self::ACTIVE => 'success',
         };
     }
 

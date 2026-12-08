@@ -126,7 +126,7 @@ return [
     'url' => ':attribute の形式が無効です。',
     'uuid' => ':attribute は有効なUUIDでなければなりません。',
 
-    "card_number" => ":attribute は有効なカード番号ではありません。",
+    'card_number' => ':attribute は有効なカード番号ではありません。',
 
     /*
     |--------------------------------------------------------------------------
@@ -163,13 +163,13 @@ return [
         'last_name' => '姓',
         'code' => 'コード',
         'folder_id' => 'フォルダー',
-        "text.ar" => "アラビア語のテキスト",
-        "text.en" => "英語のテキスト",
-        "name" => "名前",
-        "name.ar" => "名前（アラビア語）",
-        "name.en" => "名前（英語）",
-        "product_id" => "商品",
-        "exhibition_type" => "展示タイプ",
+        'text.ar' => 'アラビア語のテキスト',
+        'text.en' => '英語のテキスト',
+        'name' => '名前',
+        'name.ar' => '名前（アラビア語）',
+        'name.en' => '名前（英語）',
+        'product_id' => '商品',
+        'exhibition_type' => '展示タイプ',
     ], file_exists(__DIR__.'/dashboard_validation_attributes.php') ? require __DIR__.'/dashboard_validation_attributes.php' : []),
 
 ];

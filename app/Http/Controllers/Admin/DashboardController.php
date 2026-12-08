@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Profile\AdminUpdateRequest;
-use App\Models\User;
 use App\Services\Admin\DashboardService;
 use Illuminate\Http\Request;
 use Illuminate\Notifications\DatabaseNotification;
@@ -23,8 +22,8 @@ class DashboardController extends Controller
     public function edit()
     {
         return view('admin.dashboard.my-profile', [
-            'active'    => 'my-profile',
-            'title'     => trans('admin.profile'),
+            'active' => 'my-profile',
+            'title' => trans('admin.profile'),
         ]);
     }
 
@@ -48,9 +47,9 @@ class DashboardController extends Controller
             'breadcrumbs' => [
                 [
                     'url' => '',
-                    'text' => trans('admin.Security')
-                ]
-            ]
+                    'text' => trans('admin.Security'),
+                ],
+            ],
         ]);
     }
 
@@ -79,7 +78,6 @@ class DashboardController extends Controller
         }
     }
 
-
     public function notificationDetails($id)
     {
         $notification = DatabaseNotification::find($id);
@@ -87,16 +85,18 @@ class DashboardController extends Controller
         if (in_array($notification['type'], ['App\Notifications\OrderNotification'])) {
             return redirect()->route('orders.show', ['order' => $notification->data['order']['id']]);
         }
+
         return redirect()->back();
     }
 
     public function readAllNotifications()
     {
         auth()->user()->unreadNotifications->markAsRead();
+
         return back();
     }
 
-    public function  setDevice(Request $request)
+    public function setDevice(Request $request)
     {
         if ($request->ajax()) {
             $guard = $request->guard;
@@ -105,17 +105,16 @@ class DashboardController extends Controller
                 $currentAuthGuard = Auth::guard($guard)->user();
                 $currentAuthGuard->devices()->updateOrCreate(
                     [
-                        'device_id'   => $request->device_id,
+                        'device_id' => $request->device_id,
                         'device_type' => $request->device_type,
                     ],
                     [
-                        'device_id'   => $request->device_id,
+                        'device_id' => $request->device_id,
                         'device_type' => $request->device_type,
                     ]
                 );
-                Session::put($guard . '_device_id', $request->device_id);
+                Session::put($guard.'_device_id', $request->device_id);
             }
         }
     }
-
 }

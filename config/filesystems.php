@@ -62,7 +62,6 @@ return [
             'visibility' => 'public',
             'throw' => true,
         ],
-    
 
     ],
 

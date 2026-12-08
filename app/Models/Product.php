@@ -14,11 +14,14 @@ use Spatie\Translatable\HasTranslations;
 
 class Product extends Model
 {
-    use SoftDeletes, HasTranslations, HasGeneralStatus, TranslatableDisplayTrait;
+    use HasGeneralStatus, HasTranslations, SoftDeletes, TranslatableDisplayTrait;
 
-    const FILE_KEY    = 'image';
-    const IMAGEPATH   = 'products';
+    const FILE_KEY = 'image';
+
+    const IMAGEPATH = 'products';
+
     const FOLDER_NAME = 'products';
+
     const SINGLE_NAME = 'product';
 
     protected $fillable = [

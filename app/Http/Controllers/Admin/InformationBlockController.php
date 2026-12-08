@@ -20,11 +20,10 @@ class InformationBlockController extends BaseAdminCrudController
         return $this->informationBlockService;
     }
 
-
     public function setData(): void
     {
-        $this->model         = new InformationBlock();
-        $this->storeRequest  = StoreRequest::class;
+        $this->model = new InformationBlock;
+        $this->storeRequest = StoreRequest::class;
         $this->updateRequest = UpdateRequest::class;
     }
 }

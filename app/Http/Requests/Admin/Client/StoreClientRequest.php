@@ -23,14 +23,13 @@ class StoreClientRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'       => ['required', 'string', 'max:255'],
-            'email'      => ['nullable', 'email', Rule::unique('clients', 'email')->ignore($this->route('client'))],
-            'phone'      => ['nullable', 'string', 'max:20'],
-            'status'     => ['boolean'],
-            'brief'      => ['nullable', 'string'],
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['nullable', 'email', Rule::unique('clients', 'email')->ignore($this->route('client'))],
+            'phone' => ['nullable', 'string', 'max:20'],
+            'status' => ['boolean'],
+            'brief' => ['nullable', 'string'],
             'drive_link' => ['nullable', 'url'],
             'account_manager_id' => ['nullable', 'exists:users,id'],
         ];
     }
-
 }

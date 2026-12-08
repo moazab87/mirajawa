@@ -3,7 +3,6 @@
 namespace App\Services\Admin;
 
 use App\Models\Category;
-use Illuminate\Contracts\View\View;
 
 class CategoryService extends AbstractAdminCrudService
 {

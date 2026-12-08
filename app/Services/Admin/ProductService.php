@@ -2,7 +2,6 @@
 
 namespace App\Services\Admin;
 
-use App\Models\Attachment;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductGroup;
@@ -36,15 +35,15 @@ class ProductService extends AbstractAdminCrudService
     protected function dropdowns(): array
     {
         return [
-            'categories'     => $this->mapCategories(),
-            'productGroups'  => $this->mapProductGroups(),
+            'categories' => $this->mapCategories(),
+            'productGroups' => $this->mapProductGroups(),
         ];
     }
 
     public function indexExtraData(Request $request): array
     {
         return [
-            'categories'    => Category::orderBy('id')->get(),
+            'categories' => Category::orderBy('id')->get(),
             'productGroups' => ProductGroup::orderBy('id')->get(),
         ];
     }
@@ -62,10 +61,10 @@ class ProductService extends AbstractAdminCrudService
 
         $product = Product::create($data);
 
-        if (!empty($images)) {
+        if (! empty($images)) {
             $this->saveAttachments($product, $images);
         }
-        if (!empty($videos)) {
+        if (! empty($videos)) {
             $this->saveAttachments($product, $videos);
         }
 
@@ -80,10 +79,10 @@ class ProductService extends AbstractAdminCrudService
 
         $model->update($data);
 
-        if (!empty($images)) {
+        if (! empty($images)) {
             $this->saveAttachments($model, $images);
         }
-        if (!empty($videos)) {
+        if (! empty($videos)) {
             $this->saveAttachments($model, $videos);
         }
 
@@ -110,21 +109,21 @@ class ProductService extends AbstractAdminCrudService
             if ($file instanceof UploadedFile && $file->isValid()) {
                 $disk = 'public_direct';
                 $directory = 'attachments/products';
-                $fileName = time() . '_' . rand(1111, 9999) . '.' . $file->getClientOriginalExtension();
+                $fileName = time().'_'.rand(1111, 9999).'.'.$file->getClientOriginalExtension();
 
-                if (!Storage::disk($disk)->exists($directory)) {
+                if (! Storage::disk($disk)->exists($directory)) {
                     Storage::disk($disk)->makeDirectory($directory);
                 }
 
                 $file->storeAs($directory, $fileName, $disk);
 
                 $product->attachments()->create([
-                    'disk'          => $disk,
-                    'file_name'     => $fileName,
+                    'disk' => $disk,
+                    'file_name' => $fileName,
                     'original_name' => $file->getClientOriginalName(),
-                    'mime'          => $file->getMimeType(),
-                    'size'          => $file->getSize(),
-                    'variants'      => null,
+                    'mime' => $file->getMimeType(),
+                    'size' => $file->getSize(),
+                    'variants' => null,
                 ]);
             }
         }

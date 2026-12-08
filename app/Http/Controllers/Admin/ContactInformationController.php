@@ -20,11 +20,10 @@ class ContactInformationController extends BaseAdminCrudController
         return $this->contactInformationService;
     }
 
-
     public function setData(): void
     {
-        $this->model         = new ContactInformation();
-        $this->storeRequest  = StoreRequest::class;
+        $this->model = new ContactInformation;
+        $this->storeRequest = StoreRequest::class;
         $this->updateRequest = UpdateRequest::class;
     }
 }

@@ -5,7 +5,7 @@ namespace App\Http\Requests\Admin\Address;
 use App\Http\Requests\Admin\Concerns\TranslatableRequestRules;
 use Illuminate\Foundation\Http\FormRequest;
 
-class   StoreRequest extends FormRequest
+class StoreRequest extends FormRequest
 {
     use TranslatableRequestRules;
 
@@ -20,9 +20,9 @@ class   StoreRequest extends FormRequest
             $this->translatableRules(['name' => true, 'description' => false, 'map_desc' => false]),
             [
                 'address' => 'nullable|string',
-                'lat'     => 'nullable|numeric',
-                'lng'     => 'nullable|numeric',
-                'status'  => generalStatusRule(),
+                'lat' => 'nullable|numeric',
+                'lng' => 'nullable|numeric',
+                'status' => generalStatusRule(),
             ]
         );
     }

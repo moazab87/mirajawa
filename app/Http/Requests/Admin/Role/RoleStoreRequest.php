@@ -17,8 +17,8 @@ class RoleStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'        => 'required|max:191',
-            'guard_name'  => 'required|max:191',
+            'name' => 'required|max:191',
+            'guard_name' => 'required|max:191',
             'permissions' => 'array',
         ];
     }
@@ -26,7 +26,7 @@ class RoleStoreRequest extends FormRequest
     public function prepareForValidation()
     {
         $this->merge([
-            'guard_name'          => 'admin',
+            'guard_name' => 'admin',
         ]);
     }
 }

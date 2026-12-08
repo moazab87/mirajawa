@@ -5,11 +5,11 @@ namespace App\Http\Middleware;
 use App\Base\Response\apiResponse;
 use Closure;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
 
 class CheckAuthStatusMiddleware
 {
-    use apiResponse ;
+    use apiResponse;
+
     /**
      * Handle an incoming request.
      *
@@ -17,7 +17,7 @@ class CheckAuthStatusMiddleware
      */
     public function handle(Request $request, Closure $next)
     {
-        if (!auth()->check()) {
+        if (! auth()->check()) {
             return $this->unauthenticatedReturn();
         }
 
@@ -27,7 +27,7 @@ class CheckAuthStatusMiddleware
             return $this->blockedReturn($user);
         }
 
-        if (!$user->is_approved) {
+        if (! $user->is_approved) {
             return $this->emailActivationReturn($user);
         }
 

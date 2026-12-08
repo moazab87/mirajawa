@@ -11,12 +11,15 @@ use Spatie\Permission\Traits\HasRoles;
 
 class Admin extends AuthBaseModel
 {
-    use Notifiable, HasApiTokens, SoftDeletes, HasFactory, UploadTrait, HasRoles;
+    use HasApiTokens, HasFactory, HasRoles, Notifiable, SoftDeletes, UploadTrait;
 
-    const FILE_KEY          = 'image';
-    const IMAGEPATH         = 'admins';
-    const FOLDER_NAME       = 'admins';
-    const SINGLE_NAME       = 'admin';
+    const FILE_KEY = 'image';
+
+    const IMAGEPATH = 'admins';
+
+    const FOLDER_NAME = 'admins';
+
+    const SINGLE_NAME = 'admin';
 
     protected $fillable = [
         'name',
@@ -29,11 +32,8 @@ class Admin extends AuthBaseModel
         'type',
     ];
 
-
     protected $casts = [
-        'is_notify'  => 'boolean',
+        'is_notify' => 'boolean',
         'is_blocked' => 'boolean',
     ];
-
-
 }

@@ -3,7 +3,6 @@
 namespace App\Http\Requests\Admin\Auth;
 
 use App\Base\Requests\ApiRequest;
-use Illuminate\Foundation\Http\FormRequest;
 
 class LoginRequest extends ApiRequest
 {
@@ -23,8 +22,8 @@ class LoginRequest extends ApiRequest
     public function rules(): array
     {
         return [
-            'email'         => 'required|email',
-            'password'      => 'required',
+            'email' => 'required|email',
+            'password' => 'required',
         ];
     }
 
@@ -33,11 +32,11 @@ class LoginRequest extends ApiRequest
         $validator->after(function ($validator) {
             if ($this->email && $this->password) {
                 $credentials = [
-                    'email'         => $this->email,
-                    'password'      => $this->password,
+                    'email' => $this->email,
+                    'password' => $this->password,
                 ];
 
-                if (!auth()->guard('admin')->attempt($credentials)) {
+                if (! auth()->guard('admin')->attempt($credentials)) {
                     $validator->errors()->add('email', __('admin.InvalidEmailOrPassword'));
                 }
             }

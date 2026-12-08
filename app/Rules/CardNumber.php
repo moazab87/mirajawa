@@ -49,8 +49,7 @@ class CardNumber implements Rule
             }
             $checksum += $digit;
         }
+
         return $checksum % 10 === 0;
     }
 }
-
-?>

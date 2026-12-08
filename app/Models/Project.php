@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\StatusModelsEnum;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -11,12 +10,15 @@ use Spatie\Translatable\HasTranslations;
 
 class Project extends BaseModel
 {
-    use SoftDeletes, HasTranslations;
+    use HasTranslations, SoftDeletes;
 
-    const FILE_KEY          = 'image';
-    const IMAGEPATH         = 'projects';
-    const FOLDER_NAME       = 'projects';
-    const SINGLE_NAME       = 'project';
+    const FILE_KEY = 'image';
+
+    const IMAGEPATH = 'projects';
+
+    const FOLDER_NAME = 'projects';
+
+    const SINGLE_NAME = 'project';
 
     protected $fillable = [
         'team_id',
@@ -35,13 +37,13 @@ class Project extends BaseModel
     ];
 
     protected $casts = [
-        'name'       => 'json',
+        'name' => 'json',
         'start_date' => 'date',
-        'end_date'   => 'date',
-        'status'     => StatusModelsEnum::class,
+        'end_date' => 'date',
+        'status' => StatusModelsEnum::class,
     ];
 
-    const SEARCH_ATTRIBUTES  = ['name', 'description'];
+    const SEARCH_ATTRIBUTES = ['name', 'description'];
 
     public function team(): BelongsTo
     {

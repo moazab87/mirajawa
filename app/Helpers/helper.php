@@ -1,10 +1,8 @@
 <?php
 
 use App\Models\Settings;
-use Carbon\Carbon;
 
-
-if (!function_exists('allowedImagesMimeTypes')) {
+if (! function_exists('allowedImagesMimeTypes')) {
     function allowedImagesMimeTypes()
     {
         return [
@@ -25,33 +23,33 @@ if (!function_exists('allowedImagesMimeTypes')) {
             'image/wbmp',
             'image/xbm',
             'image/webp',
-            'application/octet-stream'
+            'application/octet-stream',
         ];
     }
 }
 
-if (!function_exists('allowedMimeTypesVideo')) {
+if (! function_exists('allowedMimeTypesVideo')) {
     function allowedMimeTypesVideo()
     {
         return [
             'mp4',
             'avi',
             'mov',
-            'wmv'
+            'wmv',
         ];
     }
 }
 
-if (!function_exists('allowedMimeTypesPdf')) {
+if (! function_exists('allowedMimeTypesPdf')) {
     function allowedMimeTypesPdf()
     {
-        return  [
+        return [
             'application/pdf',
         ];
     }
 }
 
-if (!function_exists('deleteImage')) {
+if (! function_exists('deleteImage')) {
     function deleteImage($image)
     {
         // Handle array of images
@@ -61,9 +59,10 @@ if (!function_exists('deleteImage')) {
                     unlink($img);
                 }
             }
+
             return;
         }
-        
+
         // Handle single image string
         if (is_string($image) && \File::exists($image)) {
             unlink($image);
@@ -71,22 +70,23 @@ if (!function_exists('deleteImage')) {
     }
 }
 
-if (!function_exists('generateRandomCode')) {
+if (! function_exists('generateRandomCode')) {
     function generateRandomCode()
     {
         return '1234';
+
         return rand(1111, 4444);
     }
 }
 
-if (!function_exists('languages')) {
+if (! function_exists('languages')) {
     function languages()
     {
         return ['ar', 'en', 'ja'];
     }
 }
 
-if (!function_exists('translatableFieldRules')) {
+if (! function_exists('translatableFieldRules')) {
     function translatableFieldRules(string $field, bool $nameField = true): array
     {
         if ($nameField) {
@@ -105,10 +105,10 @@ if (!function_exists('translatableFieldRules')) {
     }
 }
 
-if (!function_exists('translatedDisplay')) {
+if (! function_exists('translatedDisplay')) {
     function translatedDisplay($model, string $field, ?string $locale = null): ?string
     {
-        if (!method_exists($model, 'getTranslation')) {
+        if (! method_exists($model, 'getTranslation')) {
             return $model->{$field} ?? null;
         }
 
@@ -116,76 +116,79 @@ if (!function_exists('translatedDisplay')) {
     }
 }
 
-if (!function_exists('generalStatusRule')) {
+if (! function_exists('generalStatusRule')) {
     function generalStatusRule(): string
     {
-        return 'required|integer|in:' . implode(',', \App\Enums\GeneralStatusEnum::values());
+        return 'required|integer|in:'.implode(',', \App\Enums\GeneralStatusEnum::values());
     }
 }
 
-if (!function_exists('messageStatusRule')) {
+if (! function_exists('messageStatusRule')) {
     function messageStatusRule(): string
     {
-        return 'required|integer|in:' . implode(',', \App\Enums\MessageStatusEnum::values());
+        return 'required|integer|in:'.implode(',', \App\Enums\MessageStatusEnum::values());
     }
 }
 
-if (!function_exists('dashboard_module_key')) {
+if (! function_exists('dashboard_module_key')) {
     function dashboard_module_key(?string $routeOrFolder): string
     {
         return \App\Helpers\DashboardLang::moduleKey($routeOrFolder);
     }
 }
 
-if (!function_exists('dashboard_trans')) {
+if (! function_exists('dashboard_trans')) {
     function dashboard_trans(?string $routeOrFolder, string $suffix): string
     {
         return \App\Helpers\DashboardLang::trans($routeOrFolder, $suffix);
     }
 }
 
-if (!function_exists('defaultLang')) {
+if (! function_exists('defaultLang')) {
     function defaultLang()
     {
         $current = app()->getLocale();
         $all = ['en', 'ja', 'ar'];
         $index = array_search($current, $all);
+
         return $index !== false && isset($all[$index + 1]) ? $all[$index + 1] : $all[0];
     }
 }
 
-if (!function_exists('getLanguageName')) {
+if (! function_exists('getLanguageName')) {
     function getLanguageName($lang)
     {
         $names = [
             'en' => 'English',
             'ja' => '日本語',
-            'ar' => 'العربية'
+            'ar' => 'العربية',
         ];
+
         return $names[$lang] ?? $lang;
     }
 }
 
-if (!function_exists('getLanguageFlag')) {
+if (! function_exists('getLanguageFlag')) {
     function getLanguageFlag($lang)
     {
         $flags = [
             'en' => 'us',
             'ja' => 'jp',
-            'ar' => 'ae'
+            'ar' => 'ae',
         ];
+
         return $flags[$lang] ?? 'us';
     }
 }
 
-if (!function_exists('numFormat')) {
+if (! function_exists('numFormat')) {
     function numFormat($number): string
     {
         return number_format($number, 2, '.', '');
     }
 }
 
-if (!function_exists('mimesImage')) {
+if (! function_exists('mimesImage')) {
     function mimesImage()
     {
         $extension = [
@@ -205,27 +208,28 @@ if (!function_exists('mimesImage')) {
             'aiff',
             'wbmp',
             'xbm',
-            'webp'
+            'webp',
         ];
 
         return implode(',', $extension);
     }
 }
 
-if (!function_exists('convert2english')) {
+if (! function_exists('convert2english')) {
     function convert2english($string)
     {
         $newNumbers = range(0, 9);
-        $arabic     = array('٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩');
-        $string     = str_replace($arabic, $newNumbers, $string);
+        $arabic = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+        $string = str_replace($arabic, $newNumbers, $string);
+
         return $string;
     }
 }
 
-if (!function_exists('fixPhone')) {
+if (! function_exists('fixPhone')) {
     function fixPhone($string = null)
     {
-        if (!$string) {
+        if (! $string) {
             return null;
         }
 
@@ -233,14 +237,15 @@ if (!function_exists('fixPhone')) {
         $result = ltrim($result, '00');
         $result = ltrim($result, '0');
         $result = ltrim($result, '+');
+
         return $result;
     }
 }
 
-if (!function_exists('fixKey')) {
+if (! function_exists('fixKey')) {
     function fixKey($string = null)
     {
-        if (!$string) {
+        if (! $string) {
             return null;
         }
 
@@ -248,27 +253,29 @@ if (!function_exists('fixKey')) {
         $result = ltrim($result, '00');
         $result = ltrim($result, '0');
         $result = ltrim($result, '+');
-        return '+' . $result;
+
+        return '+'.$result;
     }
 }
 
-if (!function_exists('uploadFile')) {
+if (! function_exists('uploadFile')) {
     function uploadFile($path, $request_file)
     {
-        $fileName = time() . '.' . $request_file->getClientOriginalExtension();
-        $request_file->move(public_path('uploads/' . $path), $fileName);
+        $fileName = time().'.'.$request_file->getClientOriginalExtension();
+        $request_file->move(public_path('uploads/'.$path), $fileName);
+
         return $fileName;
     }
 }
-if (!function_exists('getSettingImageLink')) {
+if (! function_exists('getSettingImageLink')) {
     function getSettingImageLink($key, $lang = false, $default = null)
     {
         if ($lang) {
-            $key = $key . '_' . app()->getLocale();
+            $key = $key.'_'.app()->getLocale();
         }
         $setting = Settings::where('key', $key)->first();
         if ($setting != '' && $setting['value'] != '') {
-            $imagePath = 'uploads/settings/' . $setting['value'];
+            $imagePath = 'uploads/settings/'.$setting['value'];
 
             if (file_exists(public_path($imagePath))) {
                 $link = asset($imagePath);
@@ -278,11 +285,12 @@ if (!function_exists('getSettingImageLink')) {
         } else {
             $link = $default ? asset($default) : '';
         }
+
         return $link;
     }
 }
 
-if (!function_exists('getSettingValue')) {
+if (! function_exists('getSettingValue')) {
     function getSettingValue($key)
     {
         $value = '';
@@ -290,22 +298,23 @@ if (!function_exists('getSettingValue')) {
         if ($setting != '') {
             $value = $setting['value'];
         }
+
         return $value;
     }
 }
 
-if (!function_exists('attachmentStorageUrl')) {
+if (! function_exists('attachmentStorageUrl')) {
     function attachmentStorageUrl($attachment, string $folder): ?string
     {
-        if (!$attachment || empty($attachment->file_name)) {
+        if (! $attachment || empty($attachment->file_name)) {
             return null;
         }
 
-        return asset('storage/attachments/' . $folder . '/' . $attachment->file_name);
+        return asset('storage/attachments/'.$folder.'/'.$attachment->file_name);
     }
 }
 
-if (!function_exists('productImageUrl')) {
+if (! function_exists('productImageUrl')) {
     function productImageUrl($product): ?string
     {
         $image = $product->attachments
@@ -315,12 +324,12 @@ if (!function_exists('productImageUrl')) {
     }
 }
 
-if (!function_exists('sliderMediaUrl')) {
+if (! function_exists('sliderMediaUrl')) {
     function sliderMediaUrl($slider): ?array
     {
         $media = $slider->attachments?->first();
 
-        if (!$media) {
+        if (! $media) {
             return null;
         }
 
@@ -332,7 +341,7 @@ if (!function_exists('sliderMediaUrl')) {
     }
 }
 
-if (!function_exists('websiteBackgroundImage')) {
+if (! function_exists('websiteBackgroundImage')) {
     function websiteBackgroundImage(): ?string
     {
         $image = getSettingImageLink('background_image');
@@ -341,7 +350,7 @@ if (!function_exists('websiteBackgroundImage')) {
     }
 }
 
-if (!function_exists('settingBackgroundImageUrl')) {
+if (! function_exists('settingBackgroundImageUrl')) {
     function settingBackgroundImageUrl(string $key): ?string
     {
         $image = getSettingImageLink($key);
@@ -350,7 +359,7 @@ if (!function_exists('settingBackgroundImageUrl')) {
     }
 }
 
-if (!function_exists('settingFileUrl')) {
+if (! function_exists('settingFileUrl')) {
     function settingFileUrl(string $key): ?string
     {
         $filename = getSettingValue($key);
@@ -359,42 +368,44 @@ if (!function_exists('settingFileUrl')) {
             return null;
         }
 
-        $path = 'uploads/settings/' . $filename;
+        $path = 'uploads/settings/'.$filename;
 
         return file_exists(public_path($path)) ? asset($path) : null;
     }
 }
 
-if (!function_exists('isCurrentRoute')) {
+if (! function_exists('isCurrentRoute')) {
     function isCurrentRoute(string $pattern): bool
     {
         return request()->routeIs($pattern);
     }
 }
 
-if (!function_exists('uploadImage')) {
+if (! function_exists('uploadImage')) {
     function uploadImage($path, $image)
     {
-        $imageName  = \Str::random(45) . '.' . $image->extension();
-        $image->move(public_path('uploads/' . $path), $imageName);
+        $imageName = \Str::random(45).'.'.$image->extension();
+        $image->move(public_path('uploads/'.$path), $imageName);
+
         return $imageName;
     }
 }
 
-if (!function_exists('logError')) {
+if (! function_exists('logError')) {
     function logError($exception = null)
     {
         deleteLogFile();
         $trace = debug_backtrace();
         $class = $trace[1]['class'];
         $function = $trace[1]['function'];
-        info('there is error at class ===> ' . $class . ' , function ===> ' . $function . ' //// the exception ===========> ', [
+        info('there is error at class ===> '.$class.' , function ===> '.$function.' //// the exception ===========> ', [
             'message' => $exception->getMessage(),
             'file' => [
                 'file' => $exception?->getFile(),
                 'line' => $exception?->getLine(),
             ],
         ]);
+
         return response()->json([
             'key' => 'fail',
             'msg' => __('apis.server_error'),
@@ -402,7 +413,7 @@ if (!function_exists('logError')) {
     }
 }
 
-if (!function_exists('deleteLogFile')) {
+if (! function_exists('deleteLogFile')) {
     function deleteLogFile($max_size = 10)
     {
         $logFilePath = storage_path('logs/laravel.log');

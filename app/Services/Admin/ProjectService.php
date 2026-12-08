@@ -16,17 +16,16 @@ class ProjectService
     {
 
         $teams = Team::query()
-                ->select('id', 'name')
-                ->orderBy('name')
-                ->pluck('name', 'id')
-                ->toArray();
+            ->select('id', 'name')
+            ->orderBy('name')
+            ->pluck('name', 'id')
+            ->toArray();
 
         $clients = Client::query()
-                ->select('id', 'name')
-                ->orderBy('name')
-                ->pluck('name', 'id')
-                ->toArray();
-
+            ->select('id', 'name')
+            ->orderBy('name')
+            ->pluck('name', 'id')
+            ->toArray();
 
         return compact('teams', 'clients');
     }
@@ -37,10 +36,10 @@ class ProjectService
     private function basePageData(): array
     {
         return [
-            'active'     => 'projects',
-            'title'      => __('route.projects.index'),
+            'active' => 'projects',
+            'title' => __('route.projects.index'),
             'singleName' => 'project',
-            'route'      => route('admin.projects.index'),
+            'route' => route('admin.projects.index'),
         ];
     }
 
@@ -59,7 +58,7 @@ class ProjectService
     public function create(): View
     {
         return $this->renderForm('admin.projects.create', [
-            'subTitle'   => __('route.projects.create'),
+            'subTitle' => __('route.projects.create'),
             'storeRoute' => route('admin.projects.store'),
         ]);
     }
@@ -67,9 +66,9 @@ class ProjectService
     public function edit(Project $project): View
     {
         return $this->renderForm('admin.projects.edit', [
-            'subTitle'    => __('route.projects.edit'),
+            'subTitle' => __('route.projects.edit'),
             'updateRoute' => route('admin.projects.update', $project->id),
-            'model'       => $project->loadMissing(['team:id,name', 'creator:id,name']),
+            'model' => $project->loadMissing(['team:id,name', 'creator:id,name']),
         ]);
     }
 }

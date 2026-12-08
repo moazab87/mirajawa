@@ -8,9 +8,7 @@ use Illuminate\View\View;
 
 class VideoController extends Controller
 {
-    public function __construct(protected WebsiteContentService $content)
-    {
-    }
+    public function __construct(protected WebsiteContentService $content) {}
 
     public function index(): View
     {

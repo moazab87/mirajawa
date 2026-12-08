@@ -28,12 +28,11 @@ class resetPasswordUpdateRequest extends FormRequest
         ];
     }
 
-
     public function messages(): array
     {
         return [
-            'email.required'    => 'Email is required!',
-            'email.email'       => 'Email is invalid!',
+            'email.required' => 'Email is required!',
+            'email.email' => 'Email is invalid!',
             'password.required' => 'Password is required!',
             'password.min' => 'Password must be at least 8 characters!',
             'password.confirmed' => 'Password and Confirm Password must be the same!',
@@ -50,7 +49,7 @@ class resetPasswordUpdateRequest extends FormRequest
                     $validator->errors()->add('email', 'Invalid Email');
                 }
 
-                if($admin->updateable()->where('type', 'password')->first()->code == ''){
+                if ($admin->updateable()->where('type', 'password')->first()->code == '') {
                     $validator->errors()->add('email', 'Invalid Email');
                 }
             }

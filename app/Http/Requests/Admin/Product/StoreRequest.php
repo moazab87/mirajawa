@@ -18,23 +18,23 @@ class StoreRequest extends FormRequest
     {
         return array_merge(
             $this->translatableRules([
-                'name'               => true,
-                'description'        => false,
-                'packaging'          => false,
-                'country_of_origin'  => false,
-                'how_to_use'         => false,
+                'name' => true,
+                'description' => false,
+                'packaging' => false,
+                'country_of_origin' => false,
+                'how_to_use' => false,
                 'storage_conditions' => false,
-                'expiry_date_text'   => false,
-                'harvest_season'     => false,
-                'notes'              => false,
+                'expiry_date_text' => false,
+                'harvest_season' => false,
+                'notes' => false,
             ]),
             [
-                'link'              => 'nullable|url|max:255',
-                'category_id'       => 'nullable|exists:categories,id',
-                'product_group_id'  => 'nullable|exists:product_groups,id',
-                'status'            => generalStatusRule(),
-                'images.*'          => 'nullable|file|mimes:jpeg,jpg,png,gif,webp|max:10240',
-                'videos.*'          => 'nullable|file|mimes:mp4,mov,avi,wmv,flv,webm|max:51200',
+                'link' => 'nullable|url|max:255',
+                'category_id' => 'nullable|exists:categories,id',
+                'product_group_id' => 'nullable|exists:product_groups,id',
+                'status' => generalStatusRule(),
+                'images.*' => 'nullable|file|mimes:jpeg,jpg,png,gif,webp|max:10240',
+                'videos.*' => 'nullable|file|mimes:mp4,mov,avi,wmv,flv,webm|max:51200',
             ]
         );
     }

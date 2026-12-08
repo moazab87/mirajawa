@@ -11,9 +11,10 @@ use Spatie\Translatable\HasTranslations;
 
 class Faq extends Model
 {
-    use SoftDeletes, HasTranslations, HasGeneralStatus, TranslatableDisplayTrait;
+    use HasGeneralStatus, HasTranslations, SoftDeletes, TranslatableDisplayTrait;
 
     const FOLDER_NAME = 'faqs';
+
     const SINGLE_NAME = 'faq';
 
     protected $fillable = ['question', 'answer', 'status'];

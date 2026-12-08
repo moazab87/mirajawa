@@ -67,7 +67,7 @@ class VideoService extends AbstractAdminCrudService
     private function deleteVideoFile(Video $model): void
     {
         if ($model->video) {
-            deleteImage(public_path('uploads/videos/' . $model->video));
+            deleteImage(public_path('uploads/videos/'.$model->video));
         }
     }
 }

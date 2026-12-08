@@ -3,16 +3,19 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Client extends BaseModel
 {
     use HasFactory, SoftDeletes;
 
-    const FILE_KEY    = 'image';
-    const IMAGEPATH   = 'clients';
+    const FILE_KEY = 'image';
+
+    const IMAGEPATH = 'clients';
+
     const FOLDER_NAME = 'clients';
+
     const SINGLE_NAME = 'client';
 
     protected $fillable = [

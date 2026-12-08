@@ -6,24 +6,23 @@ use File;
 
 trait UploadTrait
 {
-
     public function uploadAllTyps($file, $directory, $withExtension = false)
     {
-        if (!File::isDirectory($directory)) {
+        if (! File::isDirectory($directory)) {
             File::makeDirectory($directory, 0777, true, true);
         }
 
         $fileMimeType = $file->getClientmimeType();
-        $imageCheck   = explode('/', $fileMimeType);
+        $imageCheck = explode('/', $fileMimeType);
 
         if ($imageCheck[0] == 'image') {
             $allowedImagesMimeTypes = allowedImagesMimeTypes();
 
-            if (!in_array($fileMimeType, $allowedImagesMimeTypes)){
+            if (! in_array($fileMimeType, $allowedImagesMimeTypes)) {
                 return 'default.png';
             }
 
-            return $this->uploadeImage($file, $directory , $withExtension);
+            return $this->uploadeImage($file, $directory, $withExtension);
         }
 
         if (in_array($file->getClientOriginalExtension(), allowedMimeTypesVideo())) {
@@ -31,7 +30,7 @@ trait UploadTrait
         }
 
         $allowedMimeTypes = ['application/pdf', 'application/msword', 'application/excel', 'application/vnd.ms-excel', 'application/vnd.msexcel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/octet-stream'];
-        if (!in_array($fileMimeType, $allowedMimeTypes)){
+        if (! in_array($fileMimeType, $allowedMimeTypes)) {
             return 'default.png';
         }
 
@@ -41,11 +40,11 @@ trait UploadTrait
     public function uploadFile($file, $directory, $withExtension = false)
     {
 
-        $filename     = time() . rand(1000000, 9999999) . '.' . $file->getClientOriginalExtension();
+        $filename = time().rand(1000000, 9999999).'.'.$file->getClientOriginalExtension();
         $file->move($directory, $filename);
 
         $fileMimeType = $file->getClientmimeType();
-        $imageCheck   = explode('/', $fileMimeType);
+        $imageCheck = explode('/', $fileMimeType);
 
         if (in_array($imageCheck, allowedImagesMimeTypes())) {
             $extension = 'image';
@@ -57,7 +56,7 @@ trait UploadTrait
 
         if ($withExtension) {
             return [
-                'name'      => $filename,
+                'name' => $filename,
                 'extension' => $extension,
             ];
         }
@@ -67,17 +66,17 @@ trait UploadTrait
 
     public function uploadeImage($file, $directory, $withExtension = false)
     {
-        $name       = time() . '_' . rand(1111, 9999) . '.' . $file->getClientOriginalExtension();
+        $name = time().'_'.rand(1111, 9999).'.'.$file->getClientOriginalExtension();
         $file->move($directory, $name);
 
         if ($withExtension) {
             return [
-                'name'      => $name,
+                'name' => $name,
                 'extension' => 'image',
             ];
         }
 
-        return (string)$name;
+        return (string) $name;
     }
 
     public function deleteFile($file_name, $directory = 'unknown'): void
@@ -94,7 +93,7 @@ trait UploadTrait
 
     public static function getImage($name, $directory)
     {
-        return asset("uploads/$directory/" . $name);
+        return asset("uploads/$directory/".$name);
     }
 
     public static function getFile($name, $directory)
@@ -103,8 +102,9 @@ trait UploadTrait
         $types = ['default.png', 'default.mp4', 'default.pdf'];
 
         if (in_array($name, $types)) {
-            return asset("defaults/$directory/" . $name);
+            return asset("defaults/$directory/".$name);
         }
-        return asset("$directory/" . $name);
+
+        return asset("$directory/".$name);
     }
 }

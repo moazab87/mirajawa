@@ -18,8 +18,7 @@ use Laravel\Sanctum\HasApiTokens;
 
 class AuthBaseModel extends Authenticatable
 {
-
-    use Notifiable, UploadTrait, HasApiTokens, SoftDeletes, HasFactory;
+    use HasApiTokens, HasFactory, Notifiable, SoftDeletes, UploadTrait;
 
     const IMAGEPATH = '';
 
@@ -39,29 +38,29 @@ class AuthBaseModel extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'password'          => 'hashed',
+            'password' => 'hashed',
         ];
     }
 
-
     public function setImageAttribute($value)
     {
-        define('UPLOADS_PATH', "uploads/" . static::IMAGEPATH);
-        if (null != $value && is_file($value)) {
+        define('UPLOADS_PATH', 'uploads/'.static::IMAGEPATH);
+        if ($value != null && is_file($value)) {
 
             isset($this->attributes['image']) ? $this->deleteFile($this->attributes['image'], UPLOADS_PATH) : '';
 
-            $file                       = $this->uploadAllTyps($value, UPLOADS_PATH, true);
-            $this->attributes['image']  = $file['name'];
+            $file = $this->uploadAllTyps($value, UPLOADS_PATH, true);
+            $this->attributes['image'] = $file['name'];
         }
     }
 
     public function getImageAttribute($value)
     {
-        if (!$value) {
+        if (! $value) {
             return asset('admin/placeholders/profile.jpg');
         }
-        return asset("uploads/" . static::IMAGEPATH . "/$value");
+
+        return asset('uploads/'.static::IMAGEPATH."/$value");
     }
 
     public function setPasswordAttribute($value)
@@ -74,13 +73,14 @@ class AuthBaseModel extends Authenticatable
     public function markAsActive()
     {
         $this->update(['code' => null, 'code_expire' => null, 'is_approved' => true]);
+
         return $this;
     }
 
     public function sendVerificationCode()
     {
         $this->update([
-            'code'        => $this->activationCode(),
+            'code' => $this->activationCode(),
             'code_expire' => Carbon::now()->addMinute(),
         ]);
         $this->sendCodeAtEmail($this->code);
@@ -107,9 +107,9 @@ class AuthBaseModel extends Authenticatable
             ->notify(new SendVerificationCode(
                 [
                     'title' => __('api.verification_code'),
-                    'body'  => __('api.your_verification_code_is') . " $code",
-                    'code'  => $code,
-                    'email' => $email ? $email : $this->email
+                    'body' => __('api.your_verification_code_is')." $code",
+                    'code' => $code,
+                    'email' => $email ? $email : $this->email,
                 ]
             ));
     }
@@ -123,6 +123,7 @@ class AuthBaseModel extends Authenticatable
     {
         $this->updateDevice();
         $this->updateLang();
+
         return $this->createToken(request()->device_type)->plainTextToken;
     }
 
@@ -142,7 +143,7 @@ class AuthBaseModel extends Authenticatable
     {
         if (request()->device_id) {
             $this->devices()->updateOrCreate([
-                'device_id'   => request()->device_id,
+                'device_id' => request()->device_id,
                 'device_type' => request()->device_type,
             ]);
         }
@@ -158,6 +159,7 @@ class AuthBaseModel extends Authenticatable
                 $device->delete();
             }
         }
+
         return true;
     }
 
@@ -173,6 +175,7 @@ class AuthBaseModel extends Authenticatable
         }
 
         $this->delete();
+
         return true;
     }
 
@@ -187,7 +190,6 @@ class AuthBaseModel extends Authenticatable
         return $this->hasManyThrough(WalletTransaction::class, Wallet::class, 'walletable_id', 'wallet_id', 'id', 'id')
             ->latest();
     }
-
 
     public function updateable()
     {

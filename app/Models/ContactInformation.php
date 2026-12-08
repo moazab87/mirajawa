@@ -11,11 +11,14 @@ use Spatie\Translatable\HasTranslations;
 
 class ContactInformation extends Model
 {
-    use SoftDeletes, HasTranslations, HasGeneralStatus, TranslatableDisplayTrait;
+    use HasGeneralStatus, HasTranslations, SoftDeletes, TranslatableDisplayTrait;
 
     const FILE_KEY = 'image';
+
     const IMAGEPATH = 'contact_information';
+
     const FOLDER_NAME = 'contactInformation';
+
     const SINGLE_NAME = 'contactInformation';
 
     protected $table = 'contact_information';
@@ -32,6 +35,6 @@ class ContactInformation extends Model
 
     public function getImageUrlAttribute(): ?string
     {
-        return $this->image ? asset('uploads/' . self::IMAGEPATH . '/' . $this->image) : null;
+        return $this->image ? asset('uploads/'.self::IMAGEPATH.'/'.$this->image) : null;
     }
 }

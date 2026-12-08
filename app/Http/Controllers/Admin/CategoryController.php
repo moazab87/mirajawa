@@ -11,7 +11,6 @@ use Illuminate\Support\Facades\DB;
 
 class CategoryController extends BaseCrudRepository
 {
-
     public function __construct(protected CategoryService $service)
     {
         parent::__construct();
@@ -20,9 +19,9 @@ class CategoryController extends BaseCrudRepository
 
     public function setData()
     {
-        $this->model            = new Category();
-        $this->storeRequest     = StoreRequest::class;
-        $this->updateRequest    = StoreRequest::class;
+        $this->model = new Category;
+        $this->storeRequest = StoreRequest::class;
+        $this->updateRequest = StoreRequest::class;
     }
 
     public function store()
@@ -68,8 +67,8 @@ class CategoryController extends BaseCrudRepository
 
                 foreach ($this->model::SEARCH_ATTRIBUTES as $column) {
                     if ($this->isTranslatableColumn($column)) {
-                        $query->orWhereRaw('LOWER(JSON_UNQUOTE(JSON_EXTRACT(' . $column . ', "$.en"))) like ?', ["%{$searchTerm}%"])
-                            ->orWhereRaw('LOWER(JSON_UNQUOTE(JSON_EXTRACT(' . $column . ', "$.ja"))) like ?', ["%{$searchTerm}%"]);
+                        $query->orWhereRaw('LOWER(JSON_UNQUOTE(JSON_EXTRACT('.$column.', "$.en"))) like ?', ["%{$searchTerm}%"])
+                            ->orWhereRaw('LOWER(JSON_UNQUOTE(JSON_EXTRACT('.$column.', "$.ja"))) like ?', ["%{$searchTerm}%"]);
                     } else {
                         $query->orWhere($column, 'like', "%{$searchTerm}%");
                     }
@@ -94,5 +93,4 @@ class CategoryController extends BaseCrudRepository
     {
         return $this->service->edit(Category::findOrFail($id));
     }
-
 }

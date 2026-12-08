@@ -9,9 +9,7 @@ use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function __construct(protected WebsiteContentService $content)
-    {
-    }
+    public function __construct(protected WebsiteContentService $content) {}
 
     public function index(): View
     {

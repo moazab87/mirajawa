@@ -13,9 +13,10 @@ use Spatie\Translatable\HasTranslations;
 
 class ProductGroup extends Model
 {
-    use SoftDeletes, HasTranslations, HasGeneralStatus, TranslatableDisplayTrait;
+    use HasGeneralStatus, HasTranslations, SoftDeletes, TranslatableDisplayTrait;
 
     const FOLDER_NAME = 'productGroups';
+
     const SINGLE_NAME = 'productGroup';
 
     protected $fillable = ['name', 'category_id', 'status'];

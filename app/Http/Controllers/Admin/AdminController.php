@@ -18,9 +18,9 @@ class AdminController extends BaseCrudRepository
 
     public function setData()
     {
-        $this->model            = new Admin();
-        $this->storeRequest     = AdminRequest::class;
-        $this->updateRequest    = UpdateAdminRequest::class;
+        $this->model = new Admin;
+        $this->storeRequest = AdminRequest::class;
+        $this->updateRequest = UpdateAdminRequest::class;
     }
 
     public function create()
@@ -38,4 +38,3 @@ class AdminController extends BaseCrudRepository
         return $this->service->edit(Admin::findOrFail($id));
     }
 }
-

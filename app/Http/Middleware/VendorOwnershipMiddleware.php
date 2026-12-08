@@ -11,6 +11,7 @@ use Symfony\Component\HttpFoundation\Response;
 class VendorOwnershipMiddleware
 {
     use apiResponse;
+
     /**
      * Handle an incoming request.
      *
@@ -19,11 +20,11 @@ class VendorOwnershipMiddleware
     public function handle(Request $request, Closure $next): Response
     {
         $vendor = auth()->user()->vendor;
-        if (!$vendor) {
+        if (! $vendor) {
             return $this->failed(__('api.must_be_a_vendor_first'), [], 403);
         }
 
-        if($vendor && !in_array(auth()->user()->type, [UserTypeEnum::VENDOR_WORKSHOP, UserTypeEnum::VENDOR_CAR_SHOWROOM, UserTypeEnum::VENDOR_SPARE_PARTS])) {
+        if ($vendor && ! in_array(auth()->user()->type, [UserTypeEnum::VENDOR_WORKSHOP, UserTypeEnum::VENDOR_CAR_SHOWROOM, UserTypeEnum::VENDOR_SPARE_PARTS])) {
             return $this->failed(__('api.vendor_request_not_approved'), [], 403);
         }
 

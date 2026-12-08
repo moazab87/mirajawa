@@ -83,8 +83,8 @@ return [
     |
     */
 
-    'locale'    => 'ar',
-    'locales'   => ['en', 'ja', 'ar'],
+    'locale' => 'ar',
+    'locales' => ['en', 'ja', 'ar'],
 
     /*
     |--------------------------------------------------------------------------
@@ -123,13 +123,13 @@ return [
     |
     */
 
-    'key'           => env('APP_KEY'),
-    'apiKey'        => env('API_KEY', '123456789'),
-    'firebase_key'  => env('FIREBASE_KEY', '123456789'),
+    'key' => env('APP_KEY'),
+    'apiKey' => env('API_KEY', '123456789'),
+    'firebase_key' => env('FIREBASE_KEY', '123456789'),
 
-    'project_id'    => env('FIREBASE_PROJECT_ID', null),
-    'private_key'   => env('FIREBASE_PRIVATE_KEY', null),
-    'client_email'  => env('FIREBASE_CLIENT_EMAIL', null),
+    'project_id' => env('FIREBASE_PROJECT_ID', null),
+    'private_key' => env('FIREBASE_PRIVATE_KEY', null),
+    'client_email' => env('FIREBASE_CLIENT_EMAIL', null),
 
     'cipher' => 'AES-256-CBC',
 
@@ -179,7 +179,7 @@ return [
         App\Providers\RouteServiceProvider::class,
         Collective\Html\HtmlServiceProvider::class,
         Spatie\Permission\PermissionServiceProvider::class,
-        Maatwebsite\Excel\ExcelServiceProvider::class
+        Maatwebsite\Excel\ExcelServiceProvider::class,
     ])->toArray(),
 
     /*
@@ -195,9 +195,9 @@ return [
 
     'aliases' => Facade::defaultAliases()->merge([
         // 'Example'    => App\Facades\Example::class,
-        'Form'          => Collective\Html\FormFacade::class,
-        'Html'          => Collective\Html\HtmlFacade::class,
-        'Excel'         => Maatwebsite\Excel\Facades\Excel::class,
+        'Form' => Collective\Html\FormFacade::class,
+        'Html' => Collective\Html\HtmlFacade::class,
+        'Excel' => Maatwebsite\Excel\Facades\Excel::class,
         // 'Image'      => Intervention\Image\Facades\Image::class
 
     ])->toArray(),

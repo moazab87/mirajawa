@@ -12,11 +12,14 @@ use Spatie\Translatable\HasTranslations;
 
 class Video extends Model
 {
-    use SoftDeletes, HasTranslations, HasGeneralStatus, TranslatableDisplayTrait;
+    use HasGeneralStatus, HasTranslations, SoftDeletes, TranslatableDisplayTrait;
 
     const FILE_KEY = 'video';
+
     const VIDEO_PATH = 'videos';
+
     const FOLDER_NAME = 'videos';
+
     const SINGLE_NAME = 'video';
 
     protected $fillable = [
@@ -46,7 +49,7 @@ class Video extends Model
 
     public function getVideoUrlAttribute(): ?string
     {
-        return $this->video ? asset('uploads/videos/' . $this->video) : null;
+        return $this->video ? asset('uploads/videos/'.$this->video) : null;
     }
 
     public function getVideoMimeAttribute(): string

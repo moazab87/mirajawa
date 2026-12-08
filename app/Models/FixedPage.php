@@ -12,11 +12,14 @@ use Spatie\Translatable\HasTranslations;
 
 class FixedPage extends Model
 {
-    use SoftDeletes, HasTranslations, HasGeneralStatus, TranslatableDisplayTrait;
+    use HasGeneralStatus, HasTranslations, SoftDeletes, TranslatableDisplayTrait;
 
-    const FILE_KEY    = 'image';
-    const IMAGEPATH   = 'fixedPages';
+    const FILE_KEY = 'image';
+
+    const IMAGEPATH = 'fixedPages';
+
     const FOLDER_NAME = 'fixedPages';
+
     const SINGLE_NAME = 'fixedPage';
 
     protected $fillable = [
@@ -73,6 +76,6 @@ class FixedPage extends Model
 
     public function getImageUrlAttribute(): ?string
     {
-        return $this->image ? asset('uploads/' . self::IMAGEPATH . '/' . $this->image) : null;
+        return $this->image ? asset('uploads/'.self::IMAGEPATH.'/'.$this->image) : null;
     }
 }

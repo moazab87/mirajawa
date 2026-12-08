@@ -12,9 +12,10 @@ use Spatie\Translatable\HasTranslations;
 
 class Branch extends Model
 {
-    use SoftDeletes, HasTranslations, HasGeneralStatus, TranslatableDisplayTrait;
+    use HasGeneralStatus, HasTranslations, SoftDeletes, TranslatableDisplayTrait;
 
     const FOLDER_NAME = 'branches';
+
     const SINGLE_NAME = 'branch';
 
     protected $fillable = ['name', 'description', 'status'];

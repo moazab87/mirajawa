@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Base\Repositories\BaseCrudRepository;
 use App\Enums\MessageStatusEnum;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 abstract class BaseMessageController extends BaseCrudRepository
 {

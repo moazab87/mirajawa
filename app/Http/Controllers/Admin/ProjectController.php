@@ -11,19 +11,17 @@ use Illuminate\Http\JsonResponse;
 
 class ProjectController extends BaseCrudRepository
 {
-
     public function __construct(protected ProjectService $service)
     {
         parent::__construct($service);
         $this->setData();
     }
 
-
     public function setData()
     {
-        $this->model            = new Project();
-        $this->storeRequest     = StoreRequest::class;
-        $this->updateRequest    = StoreRequest::class;
+        $this->model = new Project;
+        $this->storeRequest = StoreRequest::class;
+        $this->updateRequest = StoreRequest::class;
     }
 
     public function create()

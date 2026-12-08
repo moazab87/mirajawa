@@ -9,11 +9,10 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-
     public function showLoginForm()
     {
         return view('admin.auth.login', [
-            'title' => __('admin.admin_login_page')
+            'title' => __('admin.admin_login_page'),
         ]);
     }
 
@@ -22,6 +21,7 @@ class AuthController extends Controller
         if (Auth::guard('admin')->attempt($request->only('email', 'password'))) {
             return response()->json(['status' => 'login', 'url' => route('admin.admin.index'), 'message' => __('admin.login_successfully_logged')]);
         }
+
         return response()->json(['status' => 0, 'message' => __('admin.InvalidEmailOrPassword')]);
     }
 
@@ -31,7 +31,7 @@ class AuthController extends Controller
         $currentLang = $request->session()->get('Lang');
         $allowedLanguages = ['en', 'ja', 'ar'];
         // Ensure the language is valid, default to 'en' if not
-        if (!in_array($currentLang, $allowedLanguages)) {
+        if (! in_array($currentLang, $allowedLanguages)) {
             $currentLang = 'en';
         }
 

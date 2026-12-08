@@ -21,8 +21,7 @@ class RolesAndPermissionsSeeder extends Seeder
         // get admin routes
         $routes = collect(Route::getRoutes())
             ->filter(
-                fn($route) =>
-                str_starts_with($route->getName() ?? '', 'admin.') ||
+                fn ($route) => str_starts_with($route->getName() ?? '', 'admin.') ||
                     str_contains($route->uri(), 'admin')
             );
 
@@ -30,7 +29,7 @@ class RolesAndPermissionsSeeder extends Seeder
 
         foreach ($routes as $route) {
             $name = $route->getName();
-            if (!$name) {
+            if (! $name) {
                 continue;
             }
 
@@ -45,18 +44,17 @@ class RolesAndPermissionsSeeder extends Seeder
         // unique
         $permissions = array_values(array_unique($permissions));
 
-
         // create permissions with the *admin* guard
         foreach ($permissions as $permissionName) {
             Permission::firstOrCreate([
-                'name'       => $permissionName,
+                'name' => $permissionName,
                 'guard_name' => $guard,
             ]);
         }
 
         // create role with the *same* guard
         $adminRole = Role::firstOrCreate([
-            'name'       => 'super_admin',
+            'name' => 'super_admin',
             'guard_name' => $guard,
         ]);
 

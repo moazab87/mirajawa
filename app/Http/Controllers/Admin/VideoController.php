@@ -23,7 +23,7 @@ class VideoController extends BaseAdminCrudController
 
     public function setData(): void
     {
-        $this->model = new Video();
+        $this->model = new Video;
         $this->storeRequest = StoreRequest::class;
         $this->updateRequest = UpdateRequest::class;
     }
@@ -43,7 +43,7 @@ class VideoController extends BaseAdminCrudController
                     if ($this->isTranslatableColumn($column)) {
                         foreach (languages() as $lang) {
                             $query->orWhereRaw(
-                                'LOWER(JSON_UNQUOTE(JSON_EXTRACT(' . $column . ', "$.' . $lang . '"))) like ?',
+                                'LOWER(JSON_UNQUOTE(JSON_EXTRACT('.$column.', "$.'.$lang.'"))) like ?',
                                 ["%{$searchTerm}%"]
                             );
                         }

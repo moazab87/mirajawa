@@ -11,12 +11,16 @@ class User extends AuthBaseModel
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
-    const FILE_KEY          = 'image';
-    const IMAGEPATH         = 'users';
-    const FOLDER_NAME       = 'users';
-    const SINGLE_NAME       = 'user';
+    const FILE_KEY = 'image';
 
-    const SEARCH_ATTRIBUTES  = ['name', 'email', 'phone'];
+    const IMAGEPATH = 'users';
+
+    const FOLDER_NAME = 'users';
+
+    const SINGLE_NAME = 'user';
+
+    const SEARCH_ATTRIBUTES = ['name', 'email', 'phone'];
+
     /**
      * The attributes that are mass assignable.
      *
@@ -34,9 +38,9 @@ class User extends AuthBaseModel
     ];
 
     protected $casts = [
-        'status'          => StatusModelsEnum::class,
+        'status' => StatusModelsEnum::class,
     ];
-    
+
     public function teams()
     {
         return $this->belongsToMany(Team::class, 'team_user')

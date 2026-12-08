@@ -9,16 +9,16 @@ class DashboardLang
     public static function moduleKey(?string $routeOrFolder): string
     {
         $map = [
-            'fixedPages'           => 'static_pages',
-            'productGroups'        => 'product_groups',
-            'contactMessages'      => 'contact_messages',
-            'informationRequests'  => 'information_requests',
-            'informationBlocks'    => 'information',
-            'contactInformation'   => 'contact_information',
-            'settings'             => 'settings',
+            'fixedPages' => 'static_pages',
+            'productGroups' => 'product_groups',
+            'contactMessages' => 'contact_messages',
+            'informationRequests' => 'information_requests',
+            'informationBlocks' => 'information',
+            'contactInformation' => 'contact_information',
+            'settings' => 'settings',
         ];
 
-        if (!$routeOrFolder) {
+        if (! $routeOrFolder) {
             return 'common';
         }
 
@@ -27,7 +27,7 @@ class DashboardLang
 
     public static function trans(string $routeOrFolder, string $suffix): string
     {
-        $key = 'dashboard.' . self::moduleKey($routeOrFolder) . '.' . $suffix;
+        $key = 'dashboard.'.self::moduleKey($routeOrFolder).'.'.$suffix;
 
         return __($key);
     }

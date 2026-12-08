@@ -14,6 +14,6 @@ class InformationRequestController extends BaseMessageController
 
     public function setData(): void
     {
-        $this->model = new InformationRequest();
+        $this->model = new InformationRequest;
     }
 }

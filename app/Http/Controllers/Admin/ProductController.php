@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\DB;
 
 class ProductController extends BaseCrudRepository
 {
-
     public function __construct(protected ProductService $service)
     {
         parent::__construct();
@@ -21,9 +20,9 @@ class ProductController extends BaseCrudRepository
 
     public function setData()
     {
-        $this->model            = new Product();
-        $this->storeRequest     = StoreRequest::class;
-        $this->updateRequest    = UpdateRequest::class;
+        $this->model = new Product;
+        $this->storeRequest = StoreRequest::class;
+        $this->updateRequest = UpdateRequest::class;
     }
 
     public function store()
@@ -69,8 +68,8 @@ class ProductController extends BaseCrudRepository
 
                 foreach ($this->model::SEARCH_ATTRIBUTES as $column) {
                     if ($this->isTranslatableColumn($column)) {
-                        $query->orWhereRaw('LOWER(JSON_UNQUOTE(JSON_EXTRACT(' . $column . ', "$.en"))) like ?', ["%{$searchTerm}%"])
-                            ->orWhereRaw('LOWER(JSON_UNQUOTE(JSON_EXTRACT(' . $column . ', "$.ja"))) like ?', ["%{$searchTerm}%"]);
+                        $query->orWhereRaw('LOWER(JSON_UNQUOTE(JSON_EXTRACT('.$column.', "$.en"))) like ?', ["%{$searchTerm}%"])
+                            ->orWhereRaw('LOWER(JSON_UNQUOTE(JSON_EXTRACT('.$column.', "$.ja"))) like ?', ["%{$searchTerm}%"]);
                     } else {
                         $query->orWhere($column, 'like', "%{$searchTerm}%");
                     }
@@ -120,7 +119,7 @@ class ProductController extends BaseCrudRepository
                 ->firstOrFail();
 
             // Delete the file from storage
-            $filePath = storage_path('app/public/attachments/products/' . $attachmentModel->file_name);
+            $filePath = storage_path('app/public/attachments/products/'.$attachmentModel->file_name);
             if (file_exists($filePath)) {
                 unlink($filePath);
             }
@@ -133,6 +132,4 @@ class ProductController extends BaseCrudRepository
             return response()->json(['success' => false, 'message' => $e->getMessage()], 500);
         }
     }
-
 }
-

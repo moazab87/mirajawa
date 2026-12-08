@@ -4,6 +4,6 @@ return [
 
     'taskStatusEnum' => [
         'not_completed' => 'المهمه غير مكتمله',
-        'completed'     => 'المهمه مكتمله',
+        'completed' => 'المهمه مكتمله',
     ],
 ];

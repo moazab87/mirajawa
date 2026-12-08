@@ -4,13 +4,12 @@ namespace App\Models;
 
 use App\Traits\UploadTrait;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Schema;
 
 class BaseModel extends Model
 {
     use UploadTrait;
 
-    const IMAGEPATH        = '';
+    const IMAGEPATH = '';
 
     public function getFileAttribute()
     {
@@ -19,10 +18,10 @@ class BaseModel extends Model
 
     public function setFileAttribute($value)
     {
-        if (null != $value && is_file($value)) {
+        if ($value != null && is_file($value)) {
             isset($this->attributes['file']) ? $this->deleteFile($this->attributes['file'], static::IMAGEPATH) : '';
 
-            $file                     = $this->uploadAllTyps($value, static::IMAGEPATH, true);
+            $file = $this->uploadAllTyps($value, static::IMAGEPATH, true);
             $this->attributes['file'] = $file['name'];
             $this->attributes['type'] = $file['extension'];
         }
@@ -30,17 +29,17 @@ class BaseModel extends Model
 
     public function setImageAttribute($value)
     {
-        if (null != $value && is_file($value)) {
+        if ($value != null && is_file($value)) {
 
-            isset($this->attributes['image']) ? $this->deleteFile($this->attributes['image'], "uploads/" . static::IMAGEPATH): '';
-            $file                       = $this->uploadAllTyps($value, "uploads/" . static::IMAGEPATH , true);
-            $this->attributes['image']  = $file['name'];
+            isset($this->attributes['image']) ? $this->deleteFile($this->attributes['image'], 'uploads/'.static::IMAGEPATH) : '';
+            $file = $this->uploadAllTyps($value, 'uploads/'.static::IMAGEPATH, true);
+            $this->attributes['image'] = $file['name'];
         }
     }
 
     public function getImageAttribute($value)
     {
-        return asset("uploads/" . static::IMAGEPATH . "/$value");
+        return asset('uploads/'.static::IMAGEPATH."/$value");
     }
 
     public static function boot()

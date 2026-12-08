@@ -19,7 +19,7 @@ class TaskActivity extends Model
     protected $casts = [
         'old_value' => 'array',
         'new_value' => 'array',
-        'meta'      => 'array',
+        'meta' => 'array',
     ];
 
     public function task(): BelongsTo

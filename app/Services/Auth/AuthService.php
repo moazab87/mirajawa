@@ -6,7 +6,6 @@ use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
-
 class AuthService
 {
     public function register($request)
@@ -31,7 +30,7 @@ class AuthService
         return [
             'key' => true,
             'msg' => __('api.activated'),
-            'user' => $user->refresh()
+            'user' => $user->refresh(),
         ];
     }
 
@@ -47,7 +46,7 @@ class AuthService
         return [
             'key' => true,
             'msg' => __('api.code_re_send'),
-            'user' => $user->refresh()
+            'user' => $user->refresh(),
         ];
     }
 
@@ -55,18 +54,19 @@ class AuthService
     {
         $user = User::where(['email' => $request['email']])->first();
         // If password is incorrect, return failure
-        if (!Hash::check($request['password'], $user->password)) {
+        if (! Hash::check($request['password'], $user->password)) {
             return [
-                'key'  => false,
-                'msg'  => __('api.incorrect_email_or_password'),
-                'user' => []
+                'key' => false,
+                'msg' => __('api.incorrect_email_or_password'),
+                'user' => [],
             ];
         }
+
         // If all checks pass, return success
         return [
             'key' => true,
             'msg' => __('api.signed'),
-            'user' => $user
+            'user' => $user,
         ];
     }
 
@@ -74,7 +74,7 @@ class AuthService
     {
         $request['user']->updateable()->updateOrCreate(
             [
-                'type'  => 'password',
+                'type' => 'password',
                 'email' => $request['email'],
             ],
             ['code' => '']
@@ -92,10 +92,11 @@ class AuthService
 
         $user->logout();
         $user->update(['password' => $request['password']]);
+
         // Return success message
         return [
             'key' => true,
-            'msg' => __('api.password_changed')
+            'msg' => __('api.password_changed'),
         ];
     }
 
@@ -104,9 +105,9 @@ class AuthService
         auth()->user()->update($request);
 
         return [
-            'key'  => true,
-            'msg'  => __('api.account_updated'),
-            'user' => auth()->user()->refresh()
+            'key' => true,
+            'msg' => __('api.account_updated'),
+            'user' => auth()->user()->refresh(),
         ];
     }
 
@@ -116,22 +117,22 @@ class AuthService
         try {
 
             $user = User::where([
-                'provider_id'   => $request['provider_id'],
-                'provider'      => $request['provider'],
-                'email'         => $request['email']
+                'provider_id' => $request['provider_id'],
+                'provider' => $request['provider'],
+                'email' => $request['email'],
             ])->first();
 
             if ($user) {
                 return [
                     'key' => true,
                     'msg' => __('api.signed'),
-                    'user' => $user->refresh()
+                    'user' => $user->refresh(),
                 ];
             }
 
             $request += [
-                'password'      => Hash::make($request['provider_id']),
-                'is_approved'   => true
+                'password' => Hash::make($request['provider_id']),
+                'is_approved' => true,
             ];
             $user = User::create($request);
             DB::commit();
@@ -139,16 +140,17 @@ class AuthService
             (isset($request['referral_id'])) ? $this->participationPoints($request['referral_id'], $user->refresh()) : null;
 
             return [
-                'key'   => true,
-                'msg'   => __('api.registered,youGetPointsFromYourFriend'),
-                'user'  => $user->refresh()
+                'key' => true,
+                'msg' => __('api.registered,youGetPointsFromYourFriend'),
+                'user' => $user->refresh(),
             ];
         } catch (\Exception $e) {
             DB::rollback();
+
             return [
-                'key'   => false,
-                'msg'   => $e->getMessage(),
-                'user'  => []
+                'key' => false,
+                'msg' => $e->getMessage(),
+                'user' => [],
             ];
         }
     }

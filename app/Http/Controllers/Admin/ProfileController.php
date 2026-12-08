@@ -20,11 +20,10 @@ class ProfileController extends BaseAdminCrudController
         return $this->profileService;
     }
 
-
     public function setData(): void
     {
-        $this->model         = new Profile();
-        $this->storeRequest  = StoreRequest::class;
+        $this->model = new Profile;
+        $this->storeRequest = StoreRequest::class;
         $this->updateRequest = UpdateRequest::class;
     }
 }

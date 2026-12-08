@@ -13,11 +13,12 @@ class hasRoleMiddleware
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-    public function handle(Request $request, Closure$next, string $role): Response
+    public function handle(Request $request, Closure $next, string $role): Response
     {
-        if (!auth()->user() || !auth()->user()->hasRole($role)) {
+        if (! auth()->user() || ! auth()->user()->hasRole($role)) {
             abort(403);
         }
+
         return $next($request);
     }
 }

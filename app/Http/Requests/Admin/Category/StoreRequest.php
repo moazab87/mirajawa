@@ -19,7 +19,7 @@ class StoreRequest extends FormRequest
         return array_merge(
             $this->translatableRules(['name' => true, 'description' => false]),
             [
-                'color'  => 'nullable|string|max:20',
+                'color' => 'nullable|string|max:20',
                 'status' => generalStatusRule(),
             ]
         );

@@ -12,11 +12,14 @@ use Spatie\Translatable\HasTranslations;
 
 class Category extends Model
 {
-    use SoftDeletes, HasTranslations, HasGeneralStatus, TranslatableDisplayTrait;
+    use HasGeneralStatus, HasTranslations, SoftDeletes, TranslatableDisplayTrait;
 
-    const FILE_KEY    = 'image';
-    const IMAGEPATH   = 'categories';
+    const FILE_KEY = 'image';
+
+    const IMAGEPATH = 'categories';
+
     const FOLDER_NAME = 'categories';
+
     const SINGLE_NAME = 'category';
 
     protected $fillable = [

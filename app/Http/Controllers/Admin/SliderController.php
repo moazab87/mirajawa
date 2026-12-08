@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\DB;
 
 class SliderController extends BaseCrudRepository
 {
-
     public function __construct(protected SliderService $service)
     {
         parent::__construct();
@@ -21,9 +20,9 @@ class SliderController extends BaseCrudRepository
 
     public function setData()
     {
-        $this->model            = new Slider();
-        $this->storeRequest     = StoreRequest::class;
-        $this->updateRequest    = UpdateRequest::class;
+        $this->model = new Slider;
+        $this->storeRequest = StoreRequest::class;
+        $this->updateRequest = UpdateRequest::class;
     }
 
     public function store()
@@ -99,4 +98,3 @@ class SliderController extends BaseCrudRepository
         ));
     }
 }
-

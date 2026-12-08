@@ -11,6 +11,7 @@ class InformationRequest extends Model
     use SoftDeletes;
 
     const FOLDER_NAME = 'informationRequests';
+
     const SINGLE_NAME = 'informationRequest';
 
     protected $fillable = ['name', 'email', 'company_name', 'phone', 'message', 'address', 'postal_code', 'status'];

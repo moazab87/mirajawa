@@ -2,25 +2,24 @@
 
 namespace App\Traits;
 
-use Illuminate\Support\Facades\Log;
 use GuzzleHttp\Client;
 
-trait  FirebaseTrait
+trait FirebaseTrait
 {
     use NotificationMessageTrait;
 
     public function sendFcmNotification($tokens, $data = [], $lang = 'ar')
     {
-        $apiurl = 'https://fcm.googleapis.com/v1/projects/' . config('app.project_id') . '/messages:send';
+        $apiurl = 'https://fcm.googleapis.com/v1/projects/'.config('app.project_id').'/messages:send';
 
         $headers = [
-            'Authorization: Bearer ' . $this->getToken(),
-            'Content-Type: application/json'
+            'Authorization: Bearer '.$this->getToken(),
+            'Content-Type: application/json',
         ];
 
         $notification = [
             'title' => $this->getTitle($data, $lang),
-            'body'  => $this->getBody($data, $lang),
+            'body' => $this->getBody($data, $lang),
         ];
 
         $preparedData = $this->prepareData($data);
@@ -43,6 +42,7 @@ trait  FirebaseTrait
                 $data[$key] = json_encode($value);
             }
         }
+
         return $data;
     }
 
@@ -60,7 +60,7 @@ trait  FirebaseTrait
             curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($message));
             $result = curl_exec($ch);
             if ($result === false) {
-                die('Curl failed: ' . curl_error($ch));
+                exit('Curl failed: '.curl_error($ch));
             }
 
             curl_close($ch);
@@ -76,9 +76,9 @@ trait  FirebaseTrait
                 'notification' => $notification,
                 'data' => [
                     'title' => $this->getTitle($data, $lang),
-                    'body_' . $lang => $this->getBody($data, $lang),
+                    'body_'.$lang => $this->getBody($data, $lang),
                     'type' => $data['type'],
-                    'order_id' => isset($data['order_id']) ? $data['order_id'] : null
+                    'order_id' => isset($data['order_id']) ? $data['order_id'] : null,
                 ],
             ],
         ];
@@ -98,8 +98,8 @@ trait  FirebaseTrait
             curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($message));
             $result = curl_exec($ch);
             if ($result === false) {
-                //Failed
-                die('Curl failed: ' . curl_error($ch));
+                // Failed
+                exit('Curl failed: '.curl_error($ch));
             }
 
             curl_close($ch);
@@ -131,22 +131,21 @@ trait  FirebaseTrait
         ];
     }
 
-
     private function getToken()
     {
         $secret = openssl_get_privatekey(config('app.private_key'));
         // Create the token header
         $header = json_encode([
             'typ' => 'JWT',
-            'alg' => 'RS256'
+            'alg' => 'RS256',
         ]);
 
         $payload = json_encode([
-            "iss"   => config('app.client_email'),
-            "scope" => "https://www.googleapis.com/auth/firebase.messaging",
-            "aud"   => "https://oauth2.googleapis.com/token",
-            "exp"   => time() + 3600,
-            "iat"   => time()
+            'iss' => config('app.client_email'),
+            'scope' => 'https://www.googleapis.com/auth/firebase.messaging',
+            'aud' => 'https://oauth2.googleapis.com/token',
+            'exp' => time() + 3600,
+            'iat' => time(),
         ]);
 
         // Encode Header
@@ -156,31 +155,31 @@ trait  FirebaseTrait
         $base64UrlPayload = $this->base64UrlEncode($payload);
 
         // Create Signature Hash
-        openssl_sign($base64UrlHeader . "." . $base64UrlPayload, $signature, $secret, OPENSSL_ALGO_SHA256);
+        openssl_sign($base64UrlHeader.'.'.$base64UrlPayload, $signature, $secret, OPENSSL_ALGO_SHA256);
 
         // Encode Signature to Base64Url String
         $base64UrlSignature = $this->base64UrlEncode($signature);
 
         // Create JWT
-        $jwt = $base64UrlHeader . "." . $base64UrlPayload . "." . $base64UrlSignature;
+        $jwt = $base64UrlHeader.'.'.$base64UrlPayload.'.'.$base64UrlSignature;
 
-        //-----Request token------
-        $client = new Client();
+        // -----Request token------
+        $client = new Client;
 
         $response = $client->post('https://oauth2.googleapis.com/token', [
             'form_params' => [
                 'grant_type' => 'urn:ietf:params:oauth:grant-type:jwt-bearer',
-                'assertion' => $jwt
+                'assertion' => $jwt,
             ],
             'headers' => [
-                'Content-Type' => 'application/x-www-form-urlencoded'
-            ]
+                'Content-Type' => 'application/x-www-form-urlencoded',
+            ],
         ]);
 
         $responseBody = json_decode($response->getBody());
 
-        if (!isset($responseBody->access_token)) {
-            throw new \Exception("Failed to get access token: " . json_encode($responseBody));
+        if (! isset($responseBody->access_token)) {
+            throw new \Exception('Failed to get access token: '.json_encode($responseBody));
         }
 
         return $responseBody->access_token;

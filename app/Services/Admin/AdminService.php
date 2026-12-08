@@ -3,11 +3,7 @@
 namespace App\Services\Admin;
 
 use App\Models\Admin;
-use App\Models\Shipment;
-use App\Models\User;
-use App\Models\Warehouse;
 use Illuminate\Contracts\View\View;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Role;
 
@@ -19,10 +15,10 @@ class AdminService
     private function dropdowns(): array
     {
         $roles = Role::query()
-                ->select('id', 'name')
-                ->orderBy('name')
-                ->pluck('name', 'id')
-                ->toArray();
+            ->select('id', 'name')
+            ->orderBy('name')
+            ->pluck('name', 'id')
+            ->toArray();
 
         return compact('roles');
     }
@@ -33,10 +29,10 @@ class AdminService
     private function basePageData(): array
     {
         return [
-            'active'     => 'admins',
-            'title'      => __('route.admins.index'),
+            'active' => 'admins',
+            'title' => __('route.admins.index'),
             'singleName' => 'admin',
-            'route'      => route('admin.admins.index'),
+            'route' => route('admin.admins.index'),
         ];
     }
 
@@ -55,7 +51,7 @@ class AdminService
     public function create(): View
     {
         return $this->renderForm('admin.admins.create', [
-            'subTitle'   => __('route.admins.create'),
+            'subTitle' => __('route.admins.create'),
             'storeRoute' => route('admin.admins.store'),
         ]);
     }
@@ -69,10 +65,12 @@ class AdminService
                     $admin->assignRole($request['role']);
                 }
             });
+
             return redirect()->route('admin.admins.index')
                 ->with('success', __('admin.successMessageText'));
         } catch (\Exception $e) {
             logError($e);
+
             return redirect()->back()
                 ->with('failed', __('admin.errorMessageText'));
         }
@@ -81,9 +79,9 @@ class AdminService
     public function edit(Admin $admin): View
     {
         return $this->renderForm('admin.admins.edit', [
-            'subTitle'    => __('route.admins.edit'),
+            'subTitle' => __('route.admins.edit'),
             'updateRoute' => route('admin.admins.update', $admin->id),
-            'model'       => $admin->loadMissing(['roles:id,name']),
+            'model' => $admin->loadMissing(['roles:id,name']),
         ]);
     }
 
@@ -94,10 +92,12 @@ class AdminService
                 $admin->update($request);
                 $admin->syncRoles($request['role']);
             });
+
             return redirect()->route('admin.admins.index')
                 ->with('success', __('admin.successMessageText'));
         } catch (\Exception $e) {
             logError($e);
+
             return redirect()->back()
                 ->with('failed', __('admin.errorMessageText'));
         }

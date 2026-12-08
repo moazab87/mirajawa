@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/change-language/{lang}', function ($lang) {
     $allowedLanguages = ['en', 'ja', 'ar'];
-    if (!in_array($lang, $allowedLanguages)) {
+    if (! in_array($lang, $allowedLanguages)) {
         $lang = 'en';
     }
     session(['Lang' => $lang]);

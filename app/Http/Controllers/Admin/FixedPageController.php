@@ -22,7 +22,7 @@ class FixedPageController extends BaseAdminCrudController
 
     public function setData(): void
     {
-        $this->model = new FixedPage();
+        $this->model = new FixedPage;
         $this->updateRequest = UpdateRequest::class;
     }
 
@@ -38,7 +38,7 @@ class FixedPageController extends BaseAdminCrudController
                     if ($this->isTranslatableColumn($column)) {
                         foreach (languages() as $lang) {
                             $query->orWhereRaw(
-                                'LOWER(JSON_UNQUOTE(JSON_EXTRACT(' . $column . ', "$.' . $lang . '"))) like ?',
+                                'LOWER(JSON_UNQUOTE(JSON_EXTRACT('.$column.', "$.'.$lang.'"))) like ?',
                                 ["%{$searchTerm}%"]
                             );
                         }
@@ -50,7 +50,7 @@ class FixedPageController extends BaseAdminCrudController
         }
 
         $models = $models
-            ->orderByRaw('FIELD(slug, ' . implode(',', array_fill(0, count($slugOrder), '?')) . ')', $slugOrder)
+            ->orderByRaw('FIELD(slug, '.implode(',', array_fill(0, count($slugOrder), '?')).')', $slugOrder)
             ->paginate(20)
             ->withQueryString();
 

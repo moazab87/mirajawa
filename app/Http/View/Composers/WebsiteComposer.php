@@ -7,9 +7,7 @@ use Illuminate\View\View;
 
 class WebsiteComposer
 {
-    public function __construct(protected WebsiteContentService $content)
-    {
-    }
+    public function __construct(protected WebsiteContentService $content) {}
 
     public function compose(View $view): void
     {

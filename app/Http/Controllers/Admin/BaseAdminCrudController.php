@@ -69,7 +69,7 @@ abstract class BaseAdminCrudController extends BaseCrudRepository
                     if ($this->isTranslatableColumn($column)) {
                         foreach (languages() as $lang) {
                             $query->orWhereRaw(
-                                'LOWER(JSON_UNQUOTE(JSON_EXTRACT(' . $column . ', "$.' . $lang . '"))) like ?',
+                                'LOWER(JSON_UNQUOTE(JSON_EXTRACT('.$column.', "$.'.$lang.'"))) like ?',
                                 ["%{$searchTerm}%"]
                             );
                         }

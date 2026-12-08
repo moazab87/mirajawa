@@ -11,9 +11,10 @@ use Spatie\Translatable\HasTranslations;
 
 class Profile extends Model
 {
-    use SoftDeletes, HasTranslations, HasGeneralStatus, TranslatableDisplayTrait;
+    use HasGeneralStatus, HasTranslations, SoftDeletes, TranslatableDisplayTrait;
 
     const FOLDER_NAME = 'profiles';
+
     const SINGLE_NAME = 'profile';
 
     protected $fillable = ['name', 'description', 'status'];

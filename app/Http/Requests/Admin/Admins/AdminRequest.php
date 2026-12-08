@@ -22,12 +22,12 @@ class AdminRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'     => 'required|max:191',
-            'phone'    => 'required|unique:admins,phone',
-            'email'    => 'required|email|max:191|unique:admins,email',
+            'name' => 'required|max:191',
+            'phone' => 'required|unique:admins,phone',
+            'email' => 'required|email|max:191|unique:admins,email',
             'password' => 'required|min:6|max:255',
-            'image'    => 'nullable|image',
-            'role'     => 'required|exists:roles,name',
+            'image' => 'nullable|image',
+            'role' => 'required|exists:roles,name',
 
         ];
     }

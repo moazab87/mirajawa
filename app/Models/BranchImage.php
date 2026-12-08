@@ -18,6 +18,6 @@ class BranchImage extends Model
 
     public function getImageUrlAttribute(): string
     {
-        return asset('uploads/' . self::IMAGEPATH . '/' . $this->image);
+        return asset('uploads/'.self::IMAGEPATH.'/'.$this->image);
     }
 }

@@ -24,10 +24,10 @@ class ClientService
     private function basePageData(): array
     {
         return [
-            'active'     => 'clients',
-            'title'      => __('route.clients.index'),
+            'active' => 'clients',
+            'title' => __('route.clients.index'),
             'singleName' => 'client',
-            'route'      => route('admin.clients.index'),
+            'route' => route('admin.clients.index'),
         ];
     }
 
@@ -46,7 +46,7 @@ class ClientService
     public function create(): View
     {
         return $this->renderForm('admin.clients.create', [
-            'subTitle'   => __('route.clients.create'),
+            'subTitle' => __('route.clients.create'),
             'storeRoute' => route('admin.clients.store'),
         ]);
     }
@@ -54,9 +54,9 @@ class ClientService
     public function edit(Client $client): View
     {
         return $this->renderForm('admin.clients.edit', [
-            'subTitle'    => __('route.clients.edit'),
+            'subTitle' => __('route.clients.edit'),
             'updateRoute' => route('admin.clients.update', $client->id),
-            'model'       => $client,
+            'model' => $client,
         ]);
     }
 }

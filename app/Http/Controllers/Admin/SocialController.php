@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\DB;
 
 class SocialController extends BaseCrudRepository
 {
-
     public function __construct(protected SocialService $service)
     {
         parent::__construct();
@@ -21,9 +20,9 @@ class SocialController extends BaseCrudRepository
 
     public function setData()
     {
-        $this->model            = new Social();
-        $this->storeRequest     = StoreRequest::class;
-        $this->updateRequest    = UpdateRequest::class;
+        $this->model = new Social;
+        $this->storeRequest = StoreRequest::class;
+        $this->updateRequest = UpdateRequest::class;
     }
 
     public function store()
@@ -67,7 +66,7 @@ class SocialController extends BaseCrudRepository
             $models = $models->where(function ($query) use ($request) {
                 $searchTerm = mb_strtolower($request->search, 'UTF-8');
                 $query->orWhere('name', 'like', "%{$searchTerm}%")
-                      ->orWhere('url', 'like', "%{$searchTerm}%");
+                    ->orWhere('url', 'like', "%{$searchTerm}%");
             });
         }
 
@@ -100,4 +99,3 @@ class SocialController extends BaseCrudRepository
         ));
     }
 }
-

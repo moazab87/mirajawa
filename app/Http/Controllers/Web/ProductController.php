@@ -10,9 +10,7 @@ use Illuminate\View\View;
 
 class ProductController extends Controller
 {
-    public function __construct(protected WebsiteContentService $content)
-    {
-    }
+    public function __construct(protected WebsiteContentService $content) {}
 
     public function index(Request $request): View
     {

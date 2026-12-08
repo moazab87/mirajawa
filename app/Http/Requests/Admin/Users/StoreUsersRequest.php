@@ -22,17 +22,17 @@ class StoreUsersRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'              => 'required|string|max:255',
-            'email'             => 'required|email|unique:users,email',
-            'phone'             => 'required|string|max:255',
-            'password'          => 'nullable',
-            'image'             => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'phone' => 'required|string|max:255',
+            'password' => 'nullable',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ];
     }
 
     public function prepareForValidation()
     {
-        if (!$this->has('password') || empty($this->input('password'))) {
+        if (! $this->has('password') || empty($this->input('password'))) {
             $this->merge([
                 'password' => '123456',
             ]);

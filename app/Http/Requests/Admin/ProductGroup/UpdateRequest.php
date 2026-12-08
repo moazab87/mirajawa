@@ -2,6 +2,4 @@
 
 namespace App\Http\Requests\Admin\ProductGroup;
 
-class UpdateRequest extends StoreRequest
-{
-}
+class UpdateRequest extends StoreRequest {}

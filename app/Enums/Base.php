@@ -8,18 +8,18 @@ use ReflectionClass;
 
 /**
  * Class Base
- * @package App\Enums
  */
 abstract class Base
 {
     public ReflectionClass $reflection;
-    private mixed          $constants;
+
+    private mixed $constants;
 
     public function __construct()
     {
         try {
             $this->reflection = new ReflectionClass(static::class);
-            $this->constants  = $this->reflection->getConstants();
+            $this->constants = $this->reflection->getConstants();
         } catch (Exception $e) {
             report($e);
         }
@@ -31,13 +31,13 @@ abstract class Base
             return call_user_func_array([$this, $name], $arguments);
         }
 
-        throw new BadMethodCallException("Method $name does not exist in Class " . get_class($this));
+        throw new BadMethodCallException("Method $name does not exist in Class ".get_class($this));
     }
 
     public static function __callStatic(string $name, array $arguments)
     {
         $superClass = get_called_class();
-        $childClass = new static();
+        $childClass = new static;
 
         if (method_exists($superClass, $name)) {
             return call_user_func_array([$childClass, $name], $arguments);
@@ -48,8 +48,6 @@ abstract class Base
 
     /**
      * returns a string of constants integer values.
-     *
-     * @return string
      */
     protected function all(): string
     {
@@ -58,8 +56,6 @@ abstract class Base
 
     /**
      * returns the array representation of all constants
-     *
-     * @return array
      */
     protected function toArray(): array
     {
@@ -68,17 +64,14 @@ abstract class Base
 
     /**
      * returns the string representation from an integer.
-     *
-     * @param int|string|null $constValue
-     * @return string|null
      */
     protected function nameFor(int|string|null $constValue): ?string
     {
         $flippedConstantsArray = array_flip($this->constants);
 
-
         if (isset($flippedConstantsArray[$constValue])) {
             $removeUnderScores = str_replace('_', ' ', $flippedConstantsArray[$constValue]);
+
             return __(ucfirst(strtolower($removeUnderScores)));
         }
 
@@ -88,8 +81,6 @@ abstract class Base
     /**
      * Convert constants to array of objects when used by controllers
      * e.g. [{id: 1, name: 'new'}, ...]
-     *
-     * @return array
      */
     protected function forApi(): array
     {
@@ -105,10 +96,6 @@ abstract class Base
     /**
      * Return constants to array of objects when used by controllers with title
      * e.g. [{id: 1, name: 'new'}, ...]
-     *
-     * @param string $file
-     * @param string $prefix
-     * @return array
      */
     protected static function withTitle(string $file = 'enums', string $prefix = ''): array
     {
@@ -119,14 +106,15 @@ abstract class Base
             foreach ($arr as $key => $value) {
                 $result[] = $callback($key, $value);
             }
+
             return $result;
         }
 
-        return mapper(array_flip((new static())->constants), function ($a, $b) use ($file, $prefix, $arrName) {
+        return mapper(array_flip((new static)->constants), function ($a, $b) use ($file, $prefix, $arrName) {
             return [
-                'id'    => $b,
-                'name'  => strtolower($a),
-                'title' => __($file . ".$arrName" . ".$prefix" . strtolower($a))
+                'id' => $b,
+                'name' => strtolower($a),
+                'title' => __($file.".$arrName".".$prefix".strtolower($a)),
             ];
         });
     }
@@ -134,14 +122,11 @@ abstract class Base
     /**
      * Convert constants to array of objects when used by controllers
      * e.g. [{id: 1, name: 'new'}, ...]
-     *
-     * @param int|string|null $constValue
-     * @return string
      */
     protected function slug(int|string|null $constValue): string
     {
         $result = array_flip($this->constants);
-        $result = $result[$constValue] ?? "";
+        $result = $result[$constValue] ?? '';
 
         return strtolower($result);
     }
@@ -161,7 +146,7 @@ abstract class Base
     {
         $result = array_flip($this->constants);
 
-        return $result[$constValue] ?? "";
+        return $result[$constValue] ?? '';
     }
 
     protected function randomValue(): int|string
@@ -175,25 +160,22 @@ abstract class Base
      * Convert constants to array of objects when used by controllers
      * e.g. [{id: 1, name: 'new', title: 'جديد'}, ...]
      *
-     * @param int|string|null $constValue , string $file = 'enums', string $prefix = ''
-     * @param string $file
-     * @param string $prefix
-     * @return array
+     * @param  int|string|null  $constValue  , string $file = 'enums', string $prefix = ''
      */
     protected function toResource(int|string|null $constValue, string $file = 'enums', string $prefix = ''): array
     {
         $arrName = lcfirst(class_basename($this));
         $result = array_flip($this->constants);
-        $result = $result[$constValue] ?? "";
+        $result = $result[$constValue] ?? '';
 
         return [
-            'key'   => $constValue,
-            'name'  => strtolower($result),
-            'title' => __($file . ".$arrName" . ".$prefix" . strtolower($result))
+            'key' => $constValue,
+            'name' => strtolower($result),
+            'title' => __($file.".$arrName".".$prefix".strtolower($result)),
         ];
     }
 
-//    get Value by key
+    //    get Value by key
     protected function getValueByKey(string $key): int|string|null
     {
         return $this->constants[strtoupper($key)] ?? null;

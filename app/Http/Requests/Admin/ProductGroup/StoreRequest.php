@@ -20,7 +20,7 @@ class StoreRequest extends FormRequest
             $this->translatableRules(['name' => true]),
             [
                 'category_id' => 'required|exists:categories,id',
-                'status'      => generalStatusRule(),
+                'status' => generalStatusRule(),
             ]
         );
     }

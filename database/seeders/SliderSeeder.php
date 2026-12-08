@@ -11,9 +11,9 @@ class SliderSeeder extends Seeder
     public function run(): void
     {
         $payload = [
-            'title'       => ['ar' => 'مرحباً بكم', 'en' => 'Welcome to Mirajawa', 'ja' => 'ミラジャワへようこそ'],
+            'title' => ['ar' => 'مرحباً بكم', 'en' => 'Welcome to Mirajawa', 'ja' => 'ミラジャワへようこそ'],
             'description' => ['ar' => 'منتجات عالية الجودة', 'en' => 'Premium quality products', 'ja' => '高品質な製品'],
-            'status'      => GeneralStatusEnum::ACTIVE->value,
+            'status' => GeneralStatusEnum::ACTIVE->value,
         ];
 
         $slider = Slider::first();

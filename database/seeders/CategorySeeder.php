@@ -22,10 +22,10 @@ class CategorySeeder extends Seeder
             );
 
             $payload = [
-                'name'        => $data['name'],
+                'name' => $data['name'],
                 'description' => ['ar' => null, 'en' => null, 'ja' => null],
-                'color'       => $data['color'],
-                'status'      => GeneralStatusEnum::ACTIVE->value,
+                'color' => $data['color'],
+                'status' => GeneralStatusEnum::ACTIVE->value,
             ];
 
             $category ? $category->update($payload) : Category::create($payload);

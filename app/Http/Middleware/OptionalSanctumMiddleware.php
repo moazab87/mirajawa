@@ -11,9 +11,10 @@ use Laravel\Sanctum\PersonalAccessToken;
 class OptionalSanctumMiddleware
 {
     use apiResponse;
+
     public function handle(Request $request, Closure $next)
     {
-        if ($request->bearerToken() && !PersonalAccessToken::findToken($request->bearerToken())) {
+        if ($request->bearerToken() && ! PersonalAccessToken::findToken($request->bearerToken())) {
             return $this->unauthenticatedReturn();
         }
 
@@ -22,6 +23,7 @@ class OptionalSanctumMiddleware
                 Auth::guard('sanctum')->user()
             );
         }
+
         return $next($request);
     }
 }

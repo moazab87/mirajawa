@@ -17,10 +17,14 @@ class Task extends Model
 {
     use HasFactory, HasTranslations, SoftDeletes;
 
-    const FILE_KEY          = 'image';
-    const IMAGEPATH         = 'tasks';
-    const FOLDER_NAME       = 'tasks';
-    const SINGLE_NAME       = 'task';
+    const FILE_KEY = 'image';
+
+    const IMAGEPATH = 'tasks';
+
+    const FOLDER_NAME = 'tasks';
+
+    const SINGLE_NAME = 'task';
+
     /**
      * The attributes that are mass assignable.
      *
@@ -47,15 +51,15 @@ class Task extends Model
         'description',
     ];
 
-    public  $translatable = ['title', 'description'];
+    public $translatable = ['title', 'description'];
 
     protected $casts = [
-        'start_date'      => 'date',
-        'due_date'        => 'date',
+        'start_date' => 'date',
+        'due_date' => 'date',
         'estimated_hours' => 'float',
-        'actual_hours'    => 'float',
-        'status'          => TaskStatusTypeEnum::class,
-        'priority'        => PriorityTypeEnum::class,
+        'actual_hours' => 'float',
+        'status' => TaskStatusTypeEnum::class,
+        'priority' => PriorityTypeEnum::class,
     ];
 
     public function project(): BelongsTo
@@ -97,6 +101,7 @@ class Task extends Model
     {
         return $this->hasMany(Task::class, 'parent_id');
     }
+
     public function getStatusTextAttribute()
     {
         return EnumHelper::toResource(

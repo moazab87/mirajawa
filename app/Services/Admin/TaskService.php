@@ -48,10 +48,10 @@ class TaskService
     private function basePageData(): array
     {
         return [
-            'active'     => 'tasks',
-            'title'      => __('admin.tasks'),
+            'active' => 'tasks',
+            'title' => __('admin.tasks'),
             'singleName' => 'task',
-            'route'      => route('admin.tasks.index'),
+            'route' => route('admin.tasks.index'),
         ];
     }
 
@@ -70,7 +70,7 @@ class TaskService
     public function create(): View
     {
         return $this->renderForm('admin.tasks.create', [
-            'subTitle'   => __('admin.create'),
+            'subTitle' => __('admin.create'),
             'storeRoute' => route('admin.tasks.store'),
         ]);
     }
@@ -92,10 +92,10 @@ class TaskService
         }
 
         return $this->renderForm('admin.tasks.edit', [
-            'subTitle'    => __('admin.edit'),
+            'subTitle' => __('admin.edit'),
             'updateRoute' => route('admin.tasks.update', $task->id),
-            'model'       => $task,
-            'projects'    => $projects,
+            'model' => $task,
+            'projects' => $projects,
         ]);
     }
 }

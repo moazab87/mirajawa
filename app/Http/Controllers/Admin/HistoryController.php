@@ -21,11 +21,10 @@ class HistoryController extends BaseAdminCrudController
         return $this->historyService;
     }
 
-
     public function setData(): void
     {
-        $this->model         = new History();
-        $this->storeRequest  = StoreRequest::class;
+        $this->model = new History;
+        $this->storeRequest = StoreRequest::class;
         $this->updateRequest = UpdateRequest::class;
     }
 
@@ -44,7 +43,7 @@ class HistoryController extends BaseAdminCrudController
                     if ($this->isTranslatableColumn($column)) {
                         foreach (languages() as $lang) {
                             $query->orWhereRaw(
-                                'LOWER(JSON_UNQUOTE(JSON_EXTRACT(' . $column . ', "$.' . $lang . '"))) like ?',
+                                'LOWER(JSON_UNQUOTE(JSON_EXTRACT('.$column.', "$.'.$lang.'"))) like ?',
                                 ["%{$searchTerm}%"]
                             );
                         }

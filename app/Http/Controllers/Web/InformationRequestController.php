@@ -13,9 +13,7 @@ use Illuminate\View\View;
 
 class InformationRequestController extends Controller
 {
-    public function __construct(protected WebsiteContentService $content)
-    {
-    }
+    public function __construct(protected WebsiteContentService $content) {}
 
     public function create(): View
     {

@@ -92,15 +92,15 @@ class WebsiteContentService
         $query = Product::active()
             ->with(['attachments', 'category', 'productGroup']);
 
-        if (!empty($filters['category_id'])) {
+        if (! empty($filters['category_id'])) {
             $query->byCategory((int) $filters['category_id']);
         }
 
-        if (!empty($filters['product_group_id'])) {
+        if (! empty($filters['product_group_id'])) {
             $query->byProductGroup((int) $filters['product_group_id']);
         }
 
-        if (!empty($filters['search'])) {
+        if (! empty($filters['search'])) {
             $search = $filters['search'];
             $query->where(function ($q) use ($search) {
                 foreach (languages() as $locale) {

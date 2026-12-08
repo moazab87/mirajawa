@@ -12,9 +12,10 @@ use Spatie\Translatable\HasTranslations;
 
 class History extends Model
 {
-    use SoftDeletes, HasTranslations, HasGeneralStatus, TranslatableDisplayTrait;
+    use HasGeneralStatus, HasTranslations, SoftDeletes, TranslatableDisplayTrait;
 
     const FOLDER_NAME = 'histories';
+
     const SINGLE_NAME = 'history';
 
     protected $fillable = ['year', 'name', 'description', 'status'];

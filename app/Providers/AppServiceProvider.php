@@ -25,7 +25,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Schema::defaultStringLength(191);
         // Shipment::observe(ShipmentObserver::class);
-        
+
         View::composer(['web.*', 'web.layouts.app'], WebsiteComposer::class);
         View::composer(['web.*', 'web.layouts.app'], SocialsComposer::class);
     }

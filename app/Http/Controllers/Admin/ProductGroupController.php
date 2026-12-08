@@ -22,8 +22,8 @@ class ProductGroupController extends BaseAdminCrudController
 
     public function setData(): void
     {
-        $this->model         = new ProductGroup();
-        $this->storeRequest  = StoreRequest::class;
+        $this->model = new ProductGroup;
+        $this->storeRequest = StoreRequest::class;
         $this->updateRequest = UpdateRequest::class;
     }
 }

@@ -17,9 +17,9 @@ class RoleController extends BaseCrudRepository
 
     public function setData()
     {
-        $this->model            = new Role();
-        $this->storeRequest     = RoleStoreRequest::class;
-        $this->updateRequest    = RoleStoreRequest::class;
+        $this->model = new Role;
+        $this->storeRequest = RoleStoreRequest::class;
+        $this->updateRequest = RoleStoreRequest::class;
     }
 
     public function create()

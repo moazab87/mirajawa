@@ -6,7 +6,6 @@ use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-
 class IsBlockedMiddleware
 {
     /**
@@ -18,12 +17,13 @@ class IsBlockedMiddleware
     {
         if (Auth::guard()->check() && auth()->user()->is_blocked) {
             auth()->user()->logout();
+
             return response()->json([
-                'status'        => "blocked",
-                'message'       => __('api.blocked')
+                'status' => 'blocked',
+                'message' => __('api.blocked'),
             ], 403);
         }
+
         return $next($request);
     }
-
 }

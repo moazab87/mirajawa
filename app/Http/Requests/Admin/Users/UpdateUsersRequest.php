@@ -22,11 +22,11 @@ class UpdateUsersRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'              => 'required|string|max:255',
-            'email'             => 'required|email|unique:users,email,' . $this->user,
-            'phone'             => 'required|unique:users,phone,' . $this->user,
-            'password'          => 'nullable|string|min:6',
-            'image'             => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email,'.$this->user,
+            'phone' => 'required|unique:users,phone,'.$this->user,
+            'password' => 'nullable|string|min:6',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ];
     }
 }

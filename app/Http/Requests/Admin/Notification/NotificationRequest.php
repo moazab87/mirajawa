@@ -21,19 +21,19 @@ class NotificationRequest extends FormRequest
      */
     public function rules(): array
     {
-        if($this->type == "notify"){
+        if ($this->type == 'notify') {
             return [
-                'title_ar'  => 'required|string',
-                'title_en'  => 'required|string',
-                'body_ar'   =>  'required|string',
-                'body_en'   =>  'required|string',
+                'title_ar' => 'required|string',
+                'title_en' => 'required|string',
+                'body_ar' => 'required|string',
+                'body_en' => 'required|string',
                 'user_type' => 'required|string',
             ];
         }
 
         return [
-            'title'    => 'required|string',
-            'body'     => 'required|string',
+            'title' => 'required|string',
+            'body' => 'required|string',
             'user_type' => 'required|string',
         ];
     }

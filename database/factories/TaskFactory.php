@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
-use Illuminate\Database\Eloquent\Factories\Factory;
 use App\Enums\TaskStatusEnum;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Task>
@@ -13,7 +13,7 @@ class TaskFactory extends Factory
     public function definition(): array
     {
         return [
-            'title'       =>[
+            'title' => [
                 'ar' => fake()->sentence(),
                 'en' => fake()->sentence(),
             ],
@@ -21,7 +21,7 @@ class TaskFactory extends Factory
                 'ar' => fake()->paragraph(),
                 'en' => fake()->paragraph(),
             ],
-            'status'      => fake()->randomElement([
+            'status' => fake()->randomElement([
                 TaskStatusEnum::NOT_COMPLETED->value,
                 TaskStatusEnum::COMPLETED->value,
             ]),

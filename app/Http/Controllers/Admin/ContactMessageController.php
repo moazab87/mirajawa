@@ -14,6 +14,6 @@ class ContactMessageController extends BaseMessageController
 
     public function setData(): void
     {
-        $this->model = new ContactMessage();
+        $this->model = new ContactMessage;
     }
 }

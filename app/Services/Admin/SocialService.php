@@ -13,10 +13,10 @@ class SocialService
     private function basePageData(): array
     {
         return [
-            'active'     => 'socials',
-            'title'      => __('route.socials.index'),
+            'active' => 'socials',
+            'title' => __('route.socials.index'),
             'singleName' => 'social',
-            'route'      => route('admin.socials.index'),
+            'route' => route('admin.socials.index'),
         ];
     }
 
@@ -34,7 +34,7 @@ class SocialService
     public function create(): View
     {
         return $this->renderForm('admin.socials.create', [
-            'subTitle'   => __('route.socials.create'),
+            'subTitle' => __('route.socials.create'),
             'storeRoute' => route('admin.socials.store'),
         ]);
     }
@@ -42,9 +42,9 @@ class SocialService
     public function edit(Social $social): View
     {
         return $this->renderForm('admin.socials.edit', [
-            'subTitle'    => __('route.socials.edit'),
+            'subTitle' => __('route.socials.edit'),
             'updateRoute' => route('admin.socials.update', $social->id),
-            'model'       => $social,
+            'model' => $social,
         ]);
     }
 
@@ -62,4 +62,3 @@ class SocialService
         return ['key' => 'success', 'msg' => __('admin.editSuccessMessageText')];
     }
 }
-

@@ -51,7 +51,7 @@ class FixedPageService extends AbstractAdminCrudService
 
         if (isset($data['image']) && is_file($data['image'])) {
             if ($model?->image) {
-                deleteImage(public_path('uploads/fixedPages/' . $model->image));
+                deleteImage(public_path('uploads/fixedPages/'.$model->image));
             }
             $data['image'] = uploadImage(FixedPage::IMAGEPATH, $data['image']);
         } else {

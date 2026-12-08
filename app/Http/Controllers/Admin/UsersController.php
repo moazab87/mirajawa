@@ -17,9 +17,9 @@ class UsersController extends BaseCrudRepository
 
     public function setData()
     {
-        $this->model            = new User();
-        $this->storeRequest     = StoreUsersRequest::class;
-        $this->updateRequest    = UpdateUsersRequest::class;
+        $this->model = new User;
+        $this->storeRequest = StoreUsersRequest::class;
+        $this->updateRequest = UpdateUsersRequest::class;
     }
 
     public function block(User $user, $action)

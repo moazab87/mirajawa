@@ -14,9 +14,9 @@ class StoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'      => 'required|string|max:255',
-            'url'       => 'required|url|max:255',
-            'icon'      => ['nullable', 'string', 'max:255', 'regex:/^[a-zA-Z0-9\-\_\s]+$/'],
+            'name' => 'required|string|max:255',
+            'url' => 'required|url|max:255',
+            'icon' => ['nullable', 'string', 'max:255', 'regex:/^[a-zA-Z0-9\-\_\s]+$/'],
             'is_active' => 'nullable|boolean',
         ];
     }

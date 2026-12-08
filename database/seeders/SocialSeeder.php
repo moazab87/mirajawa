@@ -12,33 +12,33 @@ class SocialSeeder extends Seeder
         // Create sample social media links
         $socials = [
             [
-                'name'      => 'Facebook',
-                'url'       => 'https://www.facebook.com',
-                'icon'      => 'bx bxl-facebook',
+                'name' => 'Facebook',
+                'url' => 'https://www.facebook.com',
+                'icon' => 'bx bxl-facebook',
                 'is_active' => true,
             ],
             [
-                'name'      => 'Twitter',
-                'url'       => 'https://www.twitter.com',
-                'icon'      => 'bx bxl-twitter',
+                'name' => 'Twitter',
+                'url' => 'https://www.twitter.com',
+                'icon' => 'bx bxl-twitter',
                 'is_active' => true,
             ],
             [
-                'name'      => 'Instagram',
-                'url'       => 'https://www.instagram.com',
-                'icon'      => 'bx bxl-instagram',
+                'name' => 'Instagram',
+                'url' => 'https://www.instagram.com',
+                'icon' => 'bx bxl-instagram',
                 'is_active' => true,
             ],
             [
-                'name'      => 'LinkedIn',
-                'url'       => 'https://www.linkedin.com',
-                'icon'      => 'bx bxl-linkedin',
+                'name' => 'LinkedIn',
+                'url' => 'https://www.linkedin.com',
+                'icon' => 'bx bxl-linkedin',
                 'is_active' => true,
             ],
             [
-                'name'      => 'YouTube',
-                'url'       => 'https://www.youtube.com',
-                'icon'      => 'bx bxl-youtube',
+                'name' => 'YouTube',
+                'url' => 'https://www.youtube.com',
+                'icon' => 'bx bxl-youtube',
                 'is_active' => true,
             ],
         ];
@@ -48,4 +48,3 @@ class SocialSeeder extends Seeder
         }
     }
 }
-

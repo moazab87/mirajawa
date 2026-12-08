@@ -20,11 +20,10 @@ class AddressController extends BaseAdminCrudController
         return $this->addressService;
     }
 
-
     public function setData(): void
     {
-        $this->model         = new Address();
-        $this->storeRequest  = StoreRequest::class;
+        $this->model = new Address;
+        $this->storeRequest = StoreRequest::class;
         $this->updateRequest = UpdateRequest::class;
     }
 }

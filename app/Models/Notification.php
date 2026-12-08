@@ -9,10 +9,13 @@ class Notification extends DatabaseNotification
 {
     use NotificationMessageTrait;
 
-    const FILE_KEY          = 'image';
-    const IMAGEPATH         = 'notifications';
-    const FOLDER_NAME       = 'notifications';
-    const SINGLE_NAME       = 'notification';
+    const FILE_KEY = 'image';
+
+    const IMAGEPATH = 'notifications';
+
+    const FOLDER_NAME = 'notifications';
+
+    const SINGLE_NAME = 'notification';
 
     public function getTypeAttribute()
     {
@@ -21,20 +24,21 @@ class Notification extends DatabaseNotification
 
     public function getTitleAttribute()
     {
-        return $this->getTitle($this->data,  defaultLang());
+        return $this->getTitle($this->data, defaultLang());
     }
 
     public function getBodyAttribute()
     {
-        return $this->getBody($this->data,  defaultLang());
+        return $this->getBody($this->data, defaultLang());
     }
 
     public function getSenderAttribute()
     {
-        $def    = 'App\Models\\' . $this->data['sender_model'];
+        $def = 'App\Models\\'.$this->data['sender_model'];
         $sender = $def::find($this->data['sender']);
+
         return [
-            'name'   => $sender->name,
+            'name' => $sender->name,
             'avatar' => $sender->avatar,
         ];
     }

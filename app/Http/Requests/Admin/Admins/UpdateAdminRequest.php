@@ -22,12 +22,12 @@ class UpdateAdminRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'     => 'required|max:191',
-            'phone'    => 'required|unique:admins,phone,' . $this->route('admin'),
-            'email'    => 'required|email|max:191|unique:admins,email,' . $this->route('admin'),
+            'name' => 'required|max:191',
+            'phone' => 'required|unique:admins,phone,'.$this->route('admin'),
+            'email' => 'required|email|max:191|unique:admins,email,'.$this->route('admin'),
             'password' => 'nullable|min:6|max:255',
-            'image'    => 'nullable|image',
-            'role'     => 'required|exists:roles,name',
+            'image' => 'nullable|image',
+            'role' => 'required|exists:roles,name',
 
         ];
     }
