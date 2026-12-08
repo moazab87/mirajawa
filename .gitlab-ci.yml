@@ -54,6 +54,7 @@ deploy:
 
   resource_group: hostinger-dev
 
+
   before_script:
     - apk add --no-cache openssh-client
 
@@ -61,17 +62,18 @@ deploy:
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
 
-    # Validate and load private key
+    # Load private key
     - test -s "$SSH_PRIVATE_KEY"
-    - ssh-keygen -y -f "$SSH_PRIVATE_KEY" > /dev/null
     - chmod 600 "$SSH_PRIVATE_KEY"
+    - ssh-keygen -y -f "$SSH_PRIVATE_KEY" > /dev/null
     - eval "$(ssh-agent -s)"
     - ssh-add "$SSH_PRIVATE_KEY"
 
-    # Setup verified server fingerprint
+    # Setup known hosts
     - test -s "$SSH_KNOWN_HOSTS"
     - cp "$SSH_KNOWN_HOSTS" ~/.ssh/known_hosts
     - chmod 600 ~/.ssh/known_hosts
+
 
   script:
     - |
@@ -82,3 +84,5 @@ deploy:
 
   rules:
     - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "dev"'
+
+  # glpat-S-Z6m3EfaPa2NO3v7o4lKWM6MQpvOjEKdTo3ZGRsMw8.01.171c5ubdk
