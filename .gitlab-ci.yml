@@ -61,12 +61,15 @@ deploy:
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
 
-    # Load private key (GitLab File Variable)
+    # Validate and load private key
+    - test -s "$SSH_PRIVATE_KEY"
+    - ssh-keygen -y -f "$SSH_PRIVATE_KEY" > /dev/null
     - chmod 600 "$SSH_PRIVATE_KEY"
     - eval "$(ssh-agent -s)"
     - ssh-add "$SSH_PRIVATE_KEY"
 
-    # Setup verified server fingerprint (File Variable)
+    # Setup verified server fingerprint
+    - test -s "$SSH_KNOWN_HOSTS"
     - cp "$SSH_KNOWN_HOSTS" ~/.ssh/known_hosts
     - chmod 600 ~/.ssh/known_hosts
 
@@ -75,13 +78,7 @@ deploy:
       ssh -p "$SSH_PORT" \
         -o StrictHostKeyChecking=yes \
         "$SSH_USER@$SSH_HOST" \
-        "cd '$APP_PATH' &&
-         git fetch origin dev &&
-         git reset --hard origin/dev &&
-         composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction &&
-         php artisan optimize:clear &&
-         php artisan config:cache &&
-         php artisan view:cache"
+        "echo 'SSH CONNECTION SUCCESSFUL'"
 
   rules:
     - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "dev"'
