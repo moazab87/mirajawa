@@ -47,3 +47,6 @@ Route::get('/categories/{id}', fn ($id) => redirect()->route('web.products.index
 Route::get('testing', function () {
     return 'test CI/CD';
 });
+Route::get('testing-github', function () {
+    return 'test CI/CD';
+});
