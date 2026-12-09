@@ -2,18 +2,23 @@
 name: Laravel CI/CD
 
 on:
-  workflow_dispatch:
   push:
     branches:
       - github-dev
 
+  workflow_dispatch:
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
 jobs:
-  ssh-test:
-    name: Test Hostinger SSH Connection
+  deploy:
+    name: Deploy Laravel to Hostinger
     runs-on: ubuntu-latest
 
     steps:
-      - name: Connect to Hostinger
+      - name: Deploy via SSH
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.SSH_HOST }}
@@ -21,11 +26,44 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SSH_PORT }}
           script: |
-            echo "SSH connection successful!"
-            echo "Server: $(hostname)"
-            echo "User: $(whoami)"
-            echo "PHP version:"
-            php -v
-            echo "Project directory:"
-            cd /home/u975554605/domains/mirajawa.com/public_html
-            pwd
+            set -e
+
+            cd "${{ secrets.DEPLOY_PATH }}"
+
+            echo "Checking current branch..."
+
+            if [ "$(git branch --show-current)" != "github-dev" ]; then
+              echo "Error: Wrong branch!"
+              exit 1
+            fi
+
+            echo "Checking working directory..."
+
+            if [ -n "$(git status --porcelain)" ]; then
+              echo "Error: Uncommitted changes detected!"
+              exit 1
+            fi
+
+            echo "Fetching latest code..."
+            git fetch origin github-dev
+
+            echo "Pulling latest changes..."
+            git pull --ff-only origin github-dev
+
+            echo "Installing Composer dependencies..."
+            composer install \
+              --no-dev \
+              --prefer-dist \
+              --optimize-autoloader \
+              --no-interaction
+
+            echo "Clearing old Laravel caches..."
+            php artisan optimize:clear
+
+            echo "Caching configuration..."
+            php artisan config:cache
+
+            echo "Caching views..."
+            php artisan view:cache
+
+            echo "Deployment completed successfully!"
