@@ -84,10 +84,11 @@ deploy:
          composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader &&
          php artisan optimize:clear &&
          php artisan config:cache &&
-         php artisan view:cache &&
          echo 'DEPLOYMENT SUCCESSFUL'"
 
   rules:
     - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "dev"'
 
   # glpat-S-Z6m3EfaPa2NO3v7o4lKWM6MQpvOjEKdTo3ZGRsMw8.01.171c5ubdk
+
+        #  php artisan view:cache &&
