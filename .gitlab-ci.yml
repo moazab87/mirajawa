@@ -74,14 +74,16 @@ deploy:
 
   script:
     - |
+      test -n "$DEPLOY_PATH" || {
+        echo "ERROR: DEPLOY_PATH is empty"
+        exit 1
+      }
+
       ssh -p "$SSH_PORT" \
         -o StrictHostKeyChecking=yes \
         "$SSH_USER@$SSH_HOST" \
-        "echo 'HOME:' \$HOME;
-        echo 'DEPLOY_PATH: $DEPLOY_PATH';
-        cd '$DEPLOY_PATH' || exit 10;
-        pwd;
-        ls -ld .git;
+        "cd '$DEPLOY_PATH' &&
+        pwd &&
         git rev-parse --show-toplevel"
 
   rules:
