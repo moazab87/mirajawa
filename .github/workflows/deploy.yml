@@ -63,7 +63,4 @@ jobs:
             echo "Caching configuration..."
             php artisan config:cache
 
-            echo "Caching views..."
-            php artisan view:cache
-
             echo "Deployment completed successfully!"
